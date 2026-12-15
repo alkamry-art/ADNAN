@@ -6,2046 +6,1139 @@
   <meta name="theme-color" content="#050811" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="قيادة أبو أحمد" />
-  <title>مركز القيادة الشخصي • أبو أحمد</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23050811'/%3E%3Ccircle cx='256' cy='256' r='168' fill='none' stroke='%2338bdf8' stroke-width='18'/%3E%3Cpath d='M256 144 C266 218, 294 246, 368 256 C294 266, 266 294, 256 368 C246 294, 218 266, 144 256 C218 246, 246 218, 256 144 Z' fill='%23818cf8'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23050811'/%3E%3Ccircle cx='256' cy='256' r='168' fill='none' stroke='%2338bdf8' stroke-width='18'/%3E%3Cpath d='M256 144 C266 218, 294 246, 368 256 C294 266, 266 294, 256 368 C246 294, 218 266, 144 256 C218 246, 246 218, 256 144 Z' fill='%23818cf8'/%3E%3C/svg%3E" />
+  <title>مركز القيادة • أبو أحمد</title>
   <style>
-:root {
-  --bg-deep: #050811;
-  --bg-panel: rgba(15, 23, 42, 0.72);
-  --bg-card: rgba(20, 30, 52, 0.78);
-  --border-glass: rgba(148, 163, 184, 0.16);
-  --border-glow: rgba(56, 189, 248, 0.45);
-  --accent-cyan: #38bdf8;
-  --accent-indigo: #818cf8;
-  --accent-emerald: #34d399;
-  --accent-amber: #fbbf24;
-  --accent-rose: #fb7185;
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --radius-lg: 22px;
-  --radius-md: 14px;
-  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.45);
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  -webkit-tap-highlight-color: transparent;
-}
-
-html, body {
-  min-height: 100vh;
-  background:
-    radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.14), transparent 40%),
-    radial-gradient(circle at 85% 20%, rgba(129, 140, 248, 0.14), transparent 42%),
-    radial-gradient(circle at 50% 90%, rgba(52, 211, 153, 0.10), transparent 45%),
-    var(--bg-deep);
-  color: var(--text-main);
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Arabic", "Segoe UI", Tahoma, sans-serif;
-  line-height: 1.5;
-  overflow-x: hidden;
-  padding-top: env(safe-area-inset-top);
-  padding-bottom: env(safe-area-inset-bottom);
-}
-
-/* Header */
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 20px;
-  background: rgba(5, 8, 17, 0.82);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--border-glass);
-  flex-wrap: wrap;
-}
-
-.brand-area {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.brand-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--accent-emerald);
-  box-shadow: 0 0 12px var(--accent-emerald);
-  animation: pulseGlow 2.4s infinite;
-}
-
-.brand-title {
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: 0.2px;
-}
-
-.sync-pill {
-  font-size: 0.75rem;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: rgba(56, 189, 248, 0.12);
-  border: 1px solid rgba(56, 189, 248, 0.28);
-  color: var(--accent-cyan);
-}
-
-.sync-pill.cloud-active {
-  background: rgba(52, 211, 153, 0.14);
-  border-color: rgba(52, 211, 153, 0.35);
-  color: var(--accent-emerald);
-}
-
-.topbar-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.btn-glass {
-  background: rgba(30, 41, 59, 0.72);
-  border: 1px solid var(--border-glass);
-  color: var(--text-main);
-  padding: 8px 14px;
-  border-radius: 12px;
-  font-size: 0.86rem;
-  font-weight: 600;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  transition: all 0.2s ease;
-}
-
-.btn-glass:hover, .btn-glass:active {
-  border-color: var(--border-glow);
-  background: rgba(56, 189, 248, 0.16);
-  transform: translateY(-1px);
-}
-
-.btn-primary {
-  background: linear-gradient(135deg, #0284c7, #4f46e5);
-  border: 1px solid rgba(129, 140, 248, 0.45);
-  color: #fff;
-  padding: 9px 16px;
-  border-radius: 12px;
-  font-size: 0.88rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.btn-primary:hover {
-  filter: brightness(1.1);
-}
-
-/* Main 3-Column Command Grid */
-.dashboard-grid {
-  display: grid;
-  grid-template-columns: 1fr 1.35fr 1fr;
-  gap: 18px;
-  padding: 18px 20px 32px;
-  max-width: 1680px;
-  margin: 0 auto;
-}
-
-.col-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-/* Cards */
-.card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-glass);
-  border-radius: var(--radius-lg);
-  padding: 18px;
-  box-shadow: var(--shadow-card);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  position: relative;
-  transition: border-color 0.25s ease, transform 0.2s ease;
-}
-
-.card:hover {
-  border-color: rgba(56, 189, 248, 0.34);
-}
-
-.card-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 14px;
-  gap: 8px;
-}
-
-.card-title {
-  font-size: 0.96rem;
-  font-weight: 700;
-  color: var(--accent-cyan);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.speak-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 1px solid rgba(56, 189, 248, 0.3);
-  background: rgba(56, 189, 248, 0.12);
-  color: var(--accent-cyan);
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.95rem;
-  transition: all 0.2s ease;
-}
-
-.speak-btn:hover, .speak-btn.speaking {
-  background: var(--accent-cyan);
-  color: #050811;
-  box-shadow: 0 0 14px rgba(56, 189, 248, 0.65);
-}
-
-/* Clock & Taif Prayer Times */
-.clock-digital {
-  font-size: 2.35rem;
-  font-weight: 800;
-  letter-spacing: 1px;
-  background: linear-gradient(90deg, #f8fafc, #38bdf8);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  text-align: center;
-}
-
-.date-sub {
-  text-align: center;
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  margin-bottom: 14px;
-}
-
-.next-prayer-banner {
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(56, 189, 248, 0.12));
-  border: 1px solid rgba(52, 211, 153, 0.32);
-  border-radius: var(--radius-md);
-  padding: 10px 14px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
-  font-size: 0.88rem;
-}
-
-.prayer-list {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 6px;
-}
-
-.prayer-item {
-  background: rgba(15, 23, 42, 0.65);
-  border: 1px solid var(--border-glass);
-  border-radius: 12px;
-  padding: 8px 4px;
-  text-align: center;
-  font-size: 0.78rem;
-}
-
-.prayer-item.active {
-  border-color: var(--accent-emerald);
-  background: rgba(52, 211, 153, 0.16);
-}
-
-.prayer-item strong {
-  display: block;
-  margin-top: 3px;
-  color: var(--text-main);
-  font-size: 0.82rem;
-}
-
-/* World Clocks */
-.world-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-
-.world-box {
-  background: rgba(15, 23, 42, 0.65);
-  border: 1px solid var(--border-glass);
-  border-radius: 12px;
-  padding: 10px 8px;
-  text-align: center;
-}
-
-.world-box span {
-  display: block;
-  font-size: 0.76rem;
-  color: var(--text-muted);
-}
-
-.world-box strong {
-  display: block;
-  font-size: 0.98rem;
-  margin-top: 3px;
-  color: var(--accent-cyan);
-}
-
-/* Center Gemini Core Orb & Live Chat */
-.orb-stage {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 14px 0 10px;
-}
-
-.gemini-orb {
-  width: 138px;
-  height: 138px;
-  border-radius: 50%;
-  border: none;
-  cursor: pointer;
-  position: relative;
-  background: radial-gradient(circle at 35% 30%, #7dd3fc, #3b82f6 45%, #4f46e5 78%, #1e1b4b);
-  box-shadow:
-    0 0 32px rgba(56, 189, 248, 0.45),
-    inset 0 0 24px rgba(255, 255, 255, 0.35);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.gemini-orb::before {
-  content: "";
-  position: absolute;
-  inset: -10px;
-  border-radius: 50%;
-  border: 2px dashed rgba(56, 189, 248, 0.45);
-  animation: spinSlow 18s linear infinite;
-}
-
-.gemini-orb.listening {
-  background: radial-gradient(circle at 35% 30%, #6ee7b7, #10b981 50%, #047857);
-  box-shadow: 0 0 46px rgba(52, 211, 153, 0.75);
-  animation: orbPulse 1.2s ease-in-out infinite;
-}
-
-.gemini-orb.thinking {
-  background: radial-gradient(circle at 35% 30%, #fde68a, #f59e0b 55%, #b45309);
-  box-shadow: 0 0 42px rgba(251, 191, 36, 0.7);
-}
-
-.gemini-orb.speaking {
-  background: radial-gradient(circle at 35% 30%, #c4b5fd, #8b5cf6 50%, #4c1d95);
-  box-shadow: 0 0 48px rgba(139, 92, 246, 0.8);
-  animation: orbPulse 0.8s ease-in-out infinite;
-}
-
-.orb-icon {
-  font-size: 2.2rem;
-  color: #fff;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
-}
-
-.orb-status {
-  margin-top: 12px;
-  font-size: 0.86rem;
-  color: var(--accent-cyan);
-  font-weight: 600;
-  text-align: center;
-}
-
-.chat-feed {
-  max-height: 220px;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 10px;
-  margin-top: 10px;
-  background: rgba(9, 13, 26, 0.68);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-glass);
-}
-
-.msg {
-  padding: 9px 12px;
-  border-radius: 12px;
-  font-size: 0.88rem;
-  max-width: 88%;
-  word-wrap: break-word;
-}
-
-.msg.user {
-  align-self: flex-start;
-  background: rgba(56, 189, 248, 0.18);
-  border: 1px solid rgba(56, 189, 248, 0.3);
-}
-
-.msg.ai {
-  align-self: flex-end;
-  background: rgba(99, 102, 241, 0.18);
-  border: 1px solid rgba(129, 140, 248, 0.3);
-}
-
-.chat-controls {
-  display: flex;
-  gap: 8px;
-  margin-top: 10px;
-}
-
-.input-dark {
-  flex: 1;
-  background: rgba(15, 23, 42, 0.88);
-  border: 1px solid var(--border-glass);
-  border-radius: 12px;
-  padding: 10px 12px;
-  color: var(--text-main);
-  font-size: 0.9rem;
-  outline: none;
-}
-
-.input-dark:focus {
-  border-color: var(--accent-cyan);
-}
-
-/* Mini YouTube Player */
-.yt-bar {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-
-.yt-frame-wrap {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border-radius: 14px;
-  overflow: hidden;
-  background: rgba(9, 13, 26, 0.85);
-  border: 1px solid var(--border-glass);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.yt-frame-wrap iframe {
-  width: 100%;
-  height: 100%;
-  border: none;
-}
-
-.yt-placeholder {
-  text-align: center;
-  padding: 16px;
-  color: var(--text-muted);
-  font-size: 0.85rem;
-}
-
-/* Telemetry & Radar */
-.telemetry-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  align-items: center;
-}
-
-.stat-box {
-  background: rgba(15, 23, 42, 0.65);
-  border: 1px solid var(--border-glass);
-  border-radius: 14px;
-  padding: 12px;
-  text-align: center;
-}
-
-.stat-value {
-  font-size: 1.45rem;
-  font-weight: 800;
-  color: var(--accent-emerald);
-}
-
-.stat-label {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  margin-top: 2px;
-}
-
-.radar-box {
-  position: relative;
-  width: 112px;
-  height: 112px;
-  margin: 0 auto;
-  border-radius: 50%;
-  border: 1px solid rgba(52, 211, 153, 0.4);
-  background:
-    radial-gradient(circle, rgba(52, 211, 153, 0.16) 1px, transparent 1px),
-    radial-gradient(circle, transparent 34%, rgba(52, 211, 153, 0.14) 35%, transparent 36%),
-    radial-gradient(circle, transparent 66%, rgba(52, 211, 153, 0.14) 67%, transparent 68%);
-  overflow: hidden;
-}
-
-.radar-sweep {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: conic-gradient(from 0deg, rgba(52, 211, 153, 0.45), transparent 65deg);
-  animation: spinSlow 3.5s linear infinite;
-}
-
-/* Tasks */
-.task-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  max-height: 220px;
-  overflow-y: auto;
-  margin-top: 10px;
-}
-
-.task-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 9px 12px;
-  background: rgba(15, 23, 42, 0.68);
-  border: 1px solid var(--border-glass);
-  border-radius: 12px;
-  font-size: 0.88rem;
-}
-
-.task-item.done span {
-  text-decoration: line-through;
-  color: var(--text-muted);
-}
-
-/* Collapsible Side Drawer */
-.drawer-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(2, 6, 23, 0.68);
-  backdrop-filter: blur(4px);
-  z-index: 60;
-  display: none;
-}
-
-.drawer-backdrop.open {
-  display: block;
-}
-
-.side-drawer {
-  position: fixed;
-  top: 0;
-  right: -380px;
-  width: 350px;
-  max-width: 90vw;
-  height: 100vh;
-  background: rgba(10, 16, 32, 0.96);
-  border-left: 1px solid var(--border-glow);
-  z-index: 70;
-  padding: 20px 18px 36px;
-  overflow-y: auto;
-  transition: right 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.side-drawer.open {
-  right: 0;
-}
-
-.drawer-section {
-  background: rgba(20, 30, 52, 0.72);
-  border: 1px solid var(--border-glass);
-  border-radius: 16px;
-  padding: 14px;
-}
-
-.drawer-section h3 {
-  font-size: 0.92rem;
-  color: var(--accent-cyan);
-  margin-bottom: 10px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.apps-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-}
-
-.app-shortcut {
-  background: rgba(15, 23, 42, 0.8);
-  border: 1px solid var(--border-glass);
-  border-radius: 12px;
-  padding: 10px 4px;
-  text-align: center;
-  color: var(--text-main);
-  text-decoration: none;
-  font-size: 0.74rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  cursor: pointer;
-}
-
-.app-shortcut:hover {
-  border-color: var(--accent-cyan);
-  background: rgba(56, 189, 248, 0.14);
-}
-
-.app-shortcut .ico {
-  font-size: 1.3rem;
-}
-
-.snippet-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
-  background: rgba(15, 23, 42, 0.72);
-  border: 1px solid var(--border-glass);
-  border-radius: 10px;
-  margin-top: 6px;
-  font-size: 0.82rem;
-}
-
-/* Modal */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(2, 6, 23, 0.78);
-  backdrop-filter: blur(8px);
-  z-index: 80;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-}
-
-.modal-backdrop.open {
-  display: flex;
-}
-
-.modal-card {
-  width: 100%;
-  max-width: 500px;
-  background: #0d1528;
-  border: 1px solid var(--border-glow);
-  border-radius: 20px;
-  padding: 22px;
-  max-height: 90vh;
-  overflow-y: auto;
-}
-
-.form-group {
-  margin-bottom: 14px;
-}
-
-.form-group label {
-  display: block;
-  font-size: 0.84rem;
-  color: var(--text-muted);
-  margin-bottom: 6px;
-}
-
-.form-group input, .form-group select {
-  width: 100%;
-  background: rgba(15, 23, 42, 0.9);
-  border: 1px solid var(--border-glass);
-  border-radius: 10px;
-  padding: 10px 12px;
-  color: var(--text-main);
-  font-size: 0.9rem;
-}
-
-/* Toast Notification */
-.toast {
-  position: fixed;
-  bottom: 22px;
-  left: 50%;
-  transform: translateX(-50%) translateY(90px);
-  background: rgba(15, 23, 42, 0.95);
-  border: 1px solid var(--accent-cyan);
-  color: var(--text-main);
-  padding: 10px 18px;
-  border-radius: 999px;
-  font-size: 0.86rem;
-  z-index: 100;
-  transition: transform 0.3s ease;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-}
-
-.toast.show {
-  transform: translateX(-50%) translateY(0);
-}
-
-@keyframes spinSlow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@keyframes orbPulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.06); }
-}
-
-@keyframes pulseGlow {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.45; }
-}
-
-/* Responsive Breakpoints for iPad Landscape, iPad Portrait & Split View */
-@media (max-width: 1180px) {
-  .dashboard-grid {
-    grid-template-columns: 1fr 1.15fr;
-  }
-  .col-left {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-@media (max-width: 820px) {
-  .dashboard-grid {
-    grid-template-columns: 1fr;
-    padding: 14px;
-  }
-  .col-left {
-    grid-template-columns: 1fr;
-  }
-  .prayer-list {
-    grid-template-columns: repeat(5, 1fr);
-  }
-}
+    :root {
+      --bg-deep: #050811;
+      --bg-panel: rgba(15, 23, 42, 0.72);
+      --bg-card: rgba(20, 30, 52, 0.78);
+      --border-glass: rgba(148, 163, 184, 0.16);
+      --border-glow: rgba(56, 189, 248, 0.45);
+      --accent-cyan: #38bdf8;
+      --accent-indigo: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.14), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(129, 140, 248, 0.14), transparent 42%),
+        radial-gradient(circle at 50% 90%, rgba(52, 211, 153, 0.10), transparent 45%),
+        var(--bg-deep);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Arabic", "Segoe UI", Tahoma, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      background: rgba(5, 8, 17, 0.85);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-glass);
+      flex-wrap: wrap;
+    }
+
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 12px var(--accent-emerald);
+      animation: pulseGlow 2.4s infinite;
+    }
+
+    .brand-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .sync-pill {
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--accent-cyan);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-glass {
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid var(--border-glass);
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-glass:hover, .btn-glass:active {
+      border-color: var(--border-glow);
+      background: rgba(56, 189, 248, 0.16);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      border: 1px solid rgba(129, 140, 248, 0.45);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.1);
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr 1fr;
+      gap: 18px;
+      padding: 18px 20px 36px;
+      max-width: 1680px;
+      margin: 0 auto;
+    }
+
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      position: relative;
+      transition: border-color 0.25s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(56, 189, 248, 0.34);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .speak-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-cyan);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+    }
+
+    .speak-btn:hover {
+      background: var(--accent-cyan);
+      color: #050811;
+    }
+
+    .clock-digital {
+      font-size: 2.35rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, #f8fafc, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-align: center;
+      direction: ltr;
+    }
+
+    .date-sub {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+
+    .next-prayer-banner {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(56, 189, 248, 0.12));
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.86rem;
+      color: var(--accent-emerald);
+      font-weight: 600;
+    }
+
+    .prayer-list {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .prayer-item {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border-glass);
+      border-radius: 12px;
+      padding: 8px 4px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .prayer-item.active {
+      border-color: var(--accent-emerald);
+      background: rgba(52, 211, 153, 0.16);
+      color: var(--text-main);
+    }
+
+    .prayer-item strong {
+      display: block;
+      margin-top: 3px;
+      color: var(--text-main);
+      font-size: 0.82rem;
+    }
+
+    .world-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .world-box {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border-glass);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .world-box span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .world-box strong {
+      display: block;
+      font-size: 0.98rem;
+      margin-top: 3px;
+      color: var(--accent-cyan);
+      direction: ltr;
+    }
+
+    .orb-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 0 8px;
+    }
+
+    .gemini-orb {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      background: radial-gradient(circle at 35% 30%, #7dd3fc, #3b82f6 45%, #4f46e5 78%, #1e1b4b);
+      box-shadow:
+        0 0 32px rgba(56, 189, 248, 0.45),
+        inset 0 0 24px rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .gemini-orb::before {
+      content: "";
+      position: absolute;
+      inset: -10px;
+      border-radius: 50%;
+      border: 2px dashed rgba(56, 189, 248, 0.45);
+      animation: spinSlow 18s linear infinite;
+    }
+
+    .gemini-orb.listening {
+      background: radial-gradient(circle at 35% 30%, #6ee7b7, #10b981 50%, #047857);
+      box-shadow: 0 0 46px rgba(52, 211, 153, 0.75);
+      animation: orbPulse 1.2s ease-in-out infinite;
+    }
+
+    .gemini-orb.thinking {
+      background: radial-gradient(circle at 35% 30%, #fde68a, #f59e0b 55%, #b45309);
+      box-shadow: 0 0 42px rgba(251, 191, 36, 0.7);
+    }
+
+    .gemini-orb.speaking {
+      background: radial-gradient(circle at 35% 30%, #c4b5fd, #8b5cf6 50%, #4c1d95);
+      box-shadow: 0 0 48px rgba(139, 92, 246, 0.8);
+      animation: orbPulse 0.8s ease-in-out infinite;
+    }
+
+    .orb-icon {
+      font-size: 2.2rem;
+      color: #fff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    .orb-status {
+      margin-top: 12px;
+      font-size: 0.86rem;
+      color: var(--accent-cyan);
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .chat-feed {
+      max-height: 210px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px;
+      margin-top: 10px;
+      background: rgba(9, 13, 26, 0.68);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-glass);
+    }
+
+    .msg {
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      max-width: 88%;
+      word-wrap: break-word;
+    }
+
+    .msg.user {
+      align-self: flex-start;
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .msg.ai {
+      align-self: flex-end;
+      background: rgba(99, 102, 241, 0.18);
+      border: 1px solid rgba(129, 140, 248, 0.3);
+    }
+
+    .chat-controls, .yt-bar {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .yt-bar {
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+
+    .input-dark {
+      flex: 1;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid var(--border-glass);
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: var(--text-main);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .input-dark:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    .yt-frame-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      background: rgba(9, 13, 26, 0.85);
+      border: 1px solid var(--border-glass);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .yt-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .yt-placeholder {
+      text-align: center;
+      padding: 16px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .telemetry-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .stat-box {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border-glass);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent-emerald);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .radar-box {
+      position: relative;
+      width: 108px;
+      height: 108px;
+      margin: 0 auto;
+      border-radius: 50%;
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      background:
+        radial-gradient(circle, rgba(52, 211, 153, 0.16) 1px, transparent 1px),
+        radial-gradient(circle, transparent 34%, rgba(52, 211, 153, 0.14) 35%, transparent 36%),
+        radial-gradient(circle, transparent 66%, rgba(52, 211, 153, 0.14) 67%, transparent 68%);
+      overflow: hidden;
+    }
+
+    .radar-sweep {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, rgba(52, 211, 153, 0.45), transparent 65deg);
+      animation: spinSlow 3.5s linear infinite;
+    }
+
+    .task-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+      margin-top: 10px;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      background: rgba(15, 23, 42, 0.68);
+      border: 1px solid var(--border-glass);
+      border-radius: 12px;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .task-item.done span {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.68);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      display: none;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      right: -380px;
+      width: 350px;
+      max-width: 90vw;
+      height: 100vh;
+      background: rgba(10, 16, 32, 0.96);
+      border-left: 1px solid var(--border-glow);
+      z-index: 70;
+      padding: 20px 18px 36px;
+      overflow-y: auto;
+      transition: right 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .side-drawer.open {
+      right: 0;
+    }
+
+    .drawer-section {
+      background: rgba(20, 30, 52, 0.72);
+      border: 1px solid var(--border-glass);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .drawer-section h3 {
+      font-size: 0.92rem;
+      color: var(--accent-cyan);
+      margin-bottom: 10px;
+    }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .app-shortcut {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border-glass);
+      border-radius: 12px;
+      padding: 10px 4px;
+      text-align: center;
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.76rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .app-shortcut:hover {
+      border-color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .app-shortcut .ico {
+      font-size: 1.35rem;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(8px);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      background: #0d1528;
+      border: 1px solid var(--border-glow);
+      border-radius: 20px;
+      padding: 22px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .form-group input {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border-glass);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text-main);
+      font-size: 0.9rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid var(--accent-cyan);
+      color: var(--text-main);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      z-index: 100;
+      transition: transform 0.3s ease;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes orbPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    @media (max-width: 1180px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr 1.15fr;
+      }
+      .col-left {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+        padding: 14px;
+      }
+      .col-left {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
-
-  <!-- الشريط العلوي -->
   <header class="topbar">
     <div class="brand-area">
       <span class="brand-dot"></span>
       <h1 class="brand-title">مركز القيادة • أبو أحمد</h1>
-      <span id="sync-status-pill" class="sync-pill">💾 حفظ محلي</span>
+      <span class="sync-pill">💾 حفظ محلي على الجهاز</span>
     </div>
     <div class="topbar-actions">
-      <button id="btn-briefing-top" class="btn-glass" title="قراءة موجز اليوم بالصوت">🎙️ الموجز الصوتي</button>
-      <button id="btn-open-settings" class="btn-glass" title="إعدادات Gemini API و Supabase">⚙️ الإعدادات</button>
-      <button id="btn-toggle-drawer" class="btn-primary">☰ الأدوات والتطبيقات</button>
+      <button class="btn-glass" onclick="speakBriefing()">🎙️ الموجز الصوتي</button>
+      <button class="btn-glass" onclick="openModal()">⚙️ الإعدادات</button>
+      <button class="btn-primary" onclick="toggleDrawer(true)">☰ الأدوات والتطبيقات</button>
     </div>
   </header>
 
-  <!-- شبكة القيادة الرئيسية -->
   <main class="dashboard-grid">
-
-    <!-- العمود الأيمن: الوقت ومواقيت الصلاة للطائف والساعات العالمية -->
+    <!-- العمود الأيمن: الصلاة والساعات العالمية -->
     <section class="col-stack col-right">
       <article class="card">
         <div class="card-header">
           <h2 class="card-title">🕌 مواقيت الصلاة • الطائف</h2>
-          <button class="speak-btn" data-speak-card="prayer" title="نطق التوقيت والصلاة القادمة">🔊</button>
+          <button class="speak-btn" onclick="speakBriefing()" title="قراءة المواقيت">🔊</button>
         </div>
         <div id="main-clock" class="clock-digital">--:--:--</div>
-        <div id="main-date" class="date-sub">جاري تحديث التقويم...</div>
-        <div class="next-prayer-banner">
-          <strong id="next-prayer-name">الصلاة القادمة: --</strong>
-          <span id="next-prayer-rem" style="color:var(--accent-emerald);font-weight:700;">--</span>
-        </div>
+        <div id="main-date" class="date-sub">جاري تحديث التاريخ...</div>
+        <div id="next-prayer-banner" class="next-prayer-banner">جاري حساب الصلاة القادمة...</div>
         <div id="prayer-list" class="prayer-list"></div>
       </article>
 
       <article class="card">
         <div class="card-header">
           <h2 class="card-title">🌍 الساعات العالمية</h2>
-          <button class="speak-btn" data-speak-card="world" title="قراءة الساعات العالمية">🔊</button>
         </div>
         <div class="world-grid">
-          <div class="world-box">
-            <span>🇸🇦 الطائف</span>
-            <strong id="clock-taif">--:--</strong>
-          </div>
-          <div class="world-box">
-            <span>🇬🇧 لندن</span>
-            <strong id="clock-london">--:--</strong>
-          </div>
-          <div class="world-box">
-            <span>🇹🇳 تونس</span>
-            <strong id="clock-tunis">--:--</strong>
-          </div>
+          <div class="world-box"><span>🇸🇦 الطائف</span><strong id="clock-taif">--:--</strong></div>
+          <div class="world-box"><span>🇬🇧 لندن</span><strong id="clock-london">--:--</strong></div>
+          <div class="world-box"><span>🇹🇳 تونس</span><strong id="clock-tunis">--:--</strong></div>
         </div>
       </article>
     </section>
 
-    <!-- العمود الأوسط: مجسم جيميناي التفاعلي + يوتيوب المصغر -->
+    <!-- العمود الأوسط: مساعد جيميناي ومشغل يوتيوب -->
     <section class="col-stack col-center">
       <article class="card">
         <div class="card-header">
           <h2 class="card-title">✨ مساعد جيميناي الصوتي المباشر</h2>
-          <span style="font-size:0.78rem;color:var(--text-muted);">اضغط الكرة للحوار المفتوح</span>
+          <button class="btn-glass" onclick="clearChat()" style="padding:4px 10px;font-size:0.78rem;">مسح</button>
         </div>
-
         <div class="orb-stage">
-          <button id="gemini-orb" class="gemini-orb" title="انقر لبدء أو إيقاف الحوار الحي">
+          <button id="gemini-orb" class="gemini-orb" onclick="startVoiceInput()" title="اضغط للتحدث">
             <span class="orb-icon">✦</span>
           </button>
-          <div id="orb-status" class="orb-status">اضغط على الدائرة لبدء الحوار الحي</div>
+          <div id="orb-status" class="orb-status">اضغط على الكرة للتحدث أو اكتب بالأسفل</div>
         </div>
-
         <div id="chat-feed" class="chat-feed">
-          <div class="msg ai">حيّاك الله يا أبو أحمد! اضغط على الدائرة المضيئة للتحدث معي مباشرة، أو المس أيقونة 🔊 في أي بطاقة لقراءتها صوتياً.</div>
+          <div class="msg ai">أهلاً بك يا أبو أحمد، مركز القيادة جاهز. كيف أقدر أساعدك اليوم؟</div>
         </div>
-
         <div class="chat-controls">
-          <input id="chat-input" class="input-dark" type="text" placeholder="اكتب سؤالك أو أمرك هنا..." />
-          <button id="btn-mic-once" class="btn-glass" title="أمر صوتي سريع">🎙️</button>
-          <button id="btn-send-chat" class="btn-primary">إرسال</button>
+          <input id="chat-input" class="input-dark" type="text" placeholder="اكتب رسالتك لجيميناي هنا..." onkeydown="if(event.key==='Enter') sendMessage()" />
+          <button class="btn-primary" onclick="sendMessage()">إرسال</button>
         </div>
       </article>
 
       <article class="card">
         <div class="card-header">
-          <h2 class="card-title">▶️ مشغل يوتيوب المصغر</h2>
+          <h2 class="card-title">🎬 مشغل يوتيوب السريع</h2>
         </div>
         <div class="yt-bar">
-          <input id="yt-input" class="input-dark" type="text" placeholder="ابحث في يوتيوب أو الصق رابط مقطع..." />
-          <button id="btn-yt-go" class="btn-primary">تشغيل</button>
+          <input id="yt-url" class="input-dark" type="text" placeholder="ألصق رابط فيديو يوتيوب هنا..." />
+          <button class="btn-glass" onclick="loadYoutube()">تشغيل</button>
         </div>
-        <div id="yt-frame-wrap" class="yt-frame-wrap">
-          <div class="yt-placeholder">اكتب عنوان مقطع للبحث أو الصق رابط يوتيوب لتشغيله هنا مباشرة.</div>
+        <div id="yt-container" class="yt-frame-wrap">
+          <div class="yt-placeholder">ألصق رابط أي مقطع يوتيوب في الأعلى لعرضه هنا مباشرة</div>
         </div>
       </article>
     </section>
 
-    <!-- العمود الأيسر: حالة الجهاز ورادار الشبكة + المهام اليومية -->
+    <!-- العمود الأيسر: رادار الشبكة والمهام السريعة -->
     <section class="col-stack col-left">
       <article class="card">
         <div class="card-header">
           <h2 class="card-title">📡 العتاد ورادار الشبكة</h2>
-          <button class="speak-btn" data-speak-card="telemetry" title="قراءة حالة الجهاز والشبكة">🔊</button>
         </div>
         <div class="telemetry-row">
+          <div class="radar-box"><div class="radar-sweep"></div></div>
           <div style="display:flex;flex-direction:column;gap:8px;">
             <div class="stat-box">
-              <div id="battery-val" class="stat-value">--</div>
-              <div id="battery-sub" class="stat-label">حالة الطاقة</div>
+              <div id="net-status" class="stat-value">متصل</div>
+              <div class="stat-label">حالة الشبكة</div>
             </div>
             <div class="stat-box">
-              <div id="net-val" class="stat-value" style="color:var(--accent-cyan);">-- ms</div>
-              <div id="net-sub" class="stat-label">استجابة الشبكة</div>
+              <div id="screen-res" class="stat-value" style="font-size:1.05rem;color:var(--accent-cyan);">--</div>
+              <div class="stat-label">دقة الشاشة النشطة</div>
             </div>
-          </div>
-          <div class="radar-box" title="رادار الاتصال النشط">
-            <div class="radar-sweep"></div>
           </div>
         </div>
       </article>
 
       <article class="card">
         <div class="card-header">
-          <h2 class="card-title">📋 المذكرة والمهام اليومية</h2>
-          <button class="speak-btn" data-speak-card="tasks" title="قراءة المهام صوتياً">🔊</button>
+          <h2 class="card-title">📋 المهام السريعة</h2>
         </div>
-        <div style="display:flex;gap:8px;">
-          <input id="task-input" class="input-dark" type="text" placeholder="أضف مهمة أو ملاحظة جديدة..." />
-          <button id="btn-add-task" class="btn-primary">+</button>
+        <div class="chat-controls" style="margin-top:0;">
+          <input id="task-input" class="input-dark" type="text" placeholder="أضف مهمة جديدة..." onkeydown="if(event.key==='Enter') addTask()" />
+          <button class="btn-primary" onclick="addTask()">+</button>
         </div>
         <ul id="task-list" class="task-list"></ul>
       </article>
     </section>
-
   </main>
 
-  <!-- القائمة الجانبية القابلة للطي -->
-  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+  <!-- القائمة الجانبية -->
+  <div id="drawer-backdrop" class="drawer-backdrop" onclick="toggleDrawer(false)"></div>
   <aside id="side-drawer" class="side-drawer">
     <div style="display:flex;justify-content:space-between;align-items:center;">
-      <h2 style="font-size:1.05rem;">🧰 أدوات وتطبيقات الآيباد</h2>
-      <button id="btn-close-drawer" class="btn-glass">✕ إغلاق</button>
+      <strong style="color:var(--accent-cyan);">☰ الأدوات والتطبيقات</strong>
+      <button class="btn-glass" onclick="toggleDrawer(false)">✕</button>
     </div>
-
     <div class="drawer-section">
-      <h3>🎙️ الموجز الصوتي الذكي</h3>
-      <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:10px;">تقرير صوتي فوري يلخص الوقت والصلاة القادمة وحالة الشبكة ومهامك.</p>
-      <button id="btn-briefing-drawer" class="btn-primary" style="width:100%;">تشغيل الموجز الصوتي الآن</button>
-    </div>
-
-    <div class="drawer-section">
-      <h3>📱 اختصارات وتطبيقات الآيباد</h3>
-      <div id="ipad-apps-grid" class="apps-grid"></div>
-    </div>
-
-    <div class="drawer-section">
-      <h3>📋 قارئ ومُلخّص الحافظة</h3>
-      <textarea id="clipboard-manual" class="input-dark" rows="2" style="width:100%;margin-bottom:8px;resize:none;" placeholder="التقط الحافظة تلقائياً أو الصق نصاً هنا..."></textarea>
-      <div style="display:flex;gap:8px;">
-        <button id="btn-clip-read" class="btn-glass" style="flex:1;">🔊 اقرأ النص</button>
-        <button id="btn-clip-sum" class="btn-primary" style="flex:1;">✨ لخّصه بالصوت</button>
+      <h3>🚀 وصول سريع</h3>
+      <div class="apps-grid">
+        <a class="app-shortcut" href="https://gemini.google.com" target="_blank"><span class="ico">✨</span>Gemini</a>
+        <a class="app-shortcut" href="https://youtube.com" target="_blank"><span class="ico">▶️</span>YouTube</a>
+        <a class="app-shortcut" href="https://drive.google.com" target="_blank"><span class="ico">📁</span>Drive</a>
+        <a class="app-shortcut" href="https://github.com" target="_blank"><span class="ico">🐙</span>GitHub</a>
+        <a class="app-shortcut" href="https://vercel.com" target="_blank"><span class="ico">▲</span>Vercel</a>
+        <a class="app-shortcut" href="https://aistudio.google.com" target="_blank"><span class="ico">🔑</span>API Keys</a>
       </div>
-    </div>
-
-    <div class="drawer-section">
-      <h3>⏱️ مؤقت التركيز والأصوات المحيطية</h3>
-      <div id="focus-display" style="font-size:1.8rem;font-weight:800;text-align:center;color:var(--accent-emerald);margin-bottom:8px;">25:00</div>
-      <div style="display:flex;gap:6px;margin-bottom:10px;">
-        <button id="btn-focus-25" class="btn-glass" style="flex:1;">25 د</button>
-        <button id="btn-focus-45" class="btn-glass" style="flex:1;">45 د</button>
-        <button id="btn-focus-stop" class="btn-glass" style="flex:1;">إيقاف</button>
-      </div>
-      <div style="display:flex;gap:6px;">
-        <button id="btn-amb-rain" class="btn-glass" style="flex:1;font-size:0.78rem;">🌧️ مطر</button>
-        <button id="btn-amb-deep" class="btn-glass" style="flex:1;font-size:0.78rem;">🎧 تركيز</button>
-        <button id="btn-amb-off" class="btn-glass" style="flex:1;font-size:0.78rem;">🔇 صامت</button>
-      </div>
-    </div>
-
-    <div class="drawer-section">
-      <h3>🔖 خزنة النصوص والوسوم</h3>
-      <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:8px;">
-        <input id="snip-label" class="input-dark" type="text" placeholder="عنوان الاختصار (مثلاً: وسوم التصوير)" />
-        <input id="snip-content" class="input-dark" type="text" placeholder="النص أو الرابط الجاهز للنسخ..." />
-        <button id="btn-add-snip" class="btn-primary">حفظ في الخزنة</button>
-      </div>
-      <div id="snippets-list"></div>
     </div>
   </aside>
 
-  <!-- نافذة الإعدادات (Gemini API + Supabase) -->
-  <div id="settings-modal" class="modal-backdrop">
+  <!-- نافذة الإعدادات -->
+  <div id="modal-backdrop" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
     <div class="modal-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
-        <h2 style="font-size:1.1rem;color:var(--accent-cyan);">⚙️ إعدادات الذكاء الاصطناعي والسحابة</h2>
-        <button id="btn-close-settings" class="btn-glass">✕</button>
-      </div>
-
+      <h3 style="color:var(--accent-cyan);margin-bottom:14px;">⚙️ إعدادات مركز القيادة</h3>
       <div class="form-group">
-        <label>مفتاح Gemini API (يُحفظ في جهازك فقط)</label>
-        <input id="cfg-gemini-key" type="password" placeholder="AIzaSy..." />
+        <label>مفتاح Gemini API (لتفعيل المحادثة الذكية المباشرة)</label>
+        <input id="api-key-input" type="password" placeholder="AIzaSy..." />
       </div>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-        <div class="form-group">
-          <label>موديل الذكاء الاصطناعي</label>
-          <select id="cfg-gemini-model">
-            <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (الأسرع)</option>
-            <option value="gemini-2.5-flash">gemini-2.5-flash</option>
-            <option value="gemini-2.5-pro">gemini-2.5-pro</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>الشخصية الصوتية (Gemini Voice)</label>
-          <select id="cfg-gemini-voice">
-            <option value="Charon">Charon (هادئ وعميق)</option>
-            <option value="Puck">Puck (حيوي وسريع)</option>
-            <option value="Kore">Kore (واضح ومتزن)</option>
-            <option value="Fenrir">Fenrir (قوي)</option>
-            <option value="Aoede">Aoede (ناعم)</option>
-          </select>
-        </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button class="btn-glass" onclick="closeModal()">إغلاق</button>
+        <button class="btn-primary" onclick="saveSettings()">حفظ الإعدادات</button>
       </div>
-
-      <hr style="border:none;border-top:1px solid var(--border-glass);margin:14px 0;" />
-      <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:10px;">
-        ☁️ <strong>ربط Supabase (اختياري):</strong> اترك الحقول فارغة للعمل المحلي، أو أدخل بيانات مشروعك لمزامنة المهام وخزنة النصوص بين الآيباد والآيماك.
-      </p>
-
-      <div class="form-group">
-        <label>رابط مشروع Supabase (Project URL)</label>
-        <input id="cfg-sb-url" type="url" placeholder="https://xxxx.supabase.co" />
-      </div>
-
-      <div class="form-group">
-        <label>مفتاح Supabase العام (Anon Public Key)</label>
-        <input id="cfg-sb-anon" type="password" placeholder="eyJhbGciOi..." />
-      </div>
-
-      <button id="btn-save-settings" class="btn-primary" style="width:100%;margin-top:6px;">حفظ وتطبيق الإعدادات ✅</button>
     </div>
   </div>
 
   <div id="toast" class="toast"></div>
 
   <script>
-// 1. الإعدادات الأساسية للوحة قيادة أبو أحمد
-window.CommandConfig = {
-  STORAGE_KEYS: {
-    GEMINI_KEY: 'abuahmad_gemini_api_key',
-    GEMINI_MODEL: 'abuahmad_gemini_model',
-    GEMINI_VOICE: 'abuahmad_gemini_voice',
-    SUPABASE_URL: 'abuahmad_supabase_url',
-    SUPABASE_ANON: 'abuahmad_supabase_anon_key',
-    WORKSPACE_ID: 'abuahmad_workspace_id',
-    TASKS: 'abuahmad_tasks_v1',
-    SNIPPETS: 'abuahmad_snippets_v1',
-    LAST_YT: 'abuahmad_last_yt'
-  },
-  DEFAULTS: {
-    MODEL: 'gemini-3.5-flash-lite',
-    VOICE: 'Charon',
-    WORKSPACE_ID: 'abu_ahmad_main',
-    CITY_NAME: 'الطائف',
-    LAT: 21.2703,
-    LNG: 40.4158,
-    TZ_OFFSET: 3
-  },
-  IPAD_SHORTCUTS: [
-    { name: 'الإعدادات', icon: '⚙️', url: 'App-Prefs:', fallback: 'افتح تطبيق الإعدادات من شاشة الآيباد' },
-    { name: 'الواي فاي', icon: '📶', url: 'App-Prefs:WIFI', fallback: 'افتح مركز التحكم أو الإعدادات للواي فاي' },
-    { name: 'البلوتوث', icon: '🔵', url: 'App-Prefs:Bluetooth', fallback: 'افتح مركز التحكم للبلوتوث' },
-    { name: 'الاختصارات', icon: '⚡', url: 'shortcuts://', fallback: 'https://www.icloud.com' },
-    { name: 'الصور', icon: '🖼️', url: 'photos-redirect://', fallback: 'https://www.icloud.com/photos' },
-    { name: 'الملاحظات', icon: '📝', url: 'mobilenotes://', fallback: 'https://www.icloud.com/notes' },
-    { name: 'يوتيوب', icon: '▶️', url: 'youtube://', fallback: 'https://www.youtube.com' },
-    { name: 'درايف', icon: '☁️', url: 'googledrive://', fallback: 'https://drive.google.com' }
-  ]
-};
-
-// 2. طبقة المزامنة السحابية الاختيارية مع Supabase
-(function () {
-  const { STORAGE_KEYS, DEFAULTS } = window.CommandConfig;
-
-  function getCreds() {
-    const url = (localStorage.getItem(STORAGE_KEYS.SUPABASE_URL) || '').trim().replace(/\/$/, '');
-    const key = (localStorage.getItem(STORAGE_KEYS.SUPABASE_ANON) || '').trim();
-    const workspace = (localStorage.getItem(STORAGE_KEYS.WORKSPACE_ID) || DEFAULTS.WORKSPACE_ID).trim();
-    return { url, key, workspace, enabled: Boolean(url && key) };
-  }
-
-  async function sbFetch(path, options = {}) {
-    const { url, key } = getCreds();
-    if (!url || !key) throw new Error('Supabase غير مفعّل');
-    const headers = Object.assign(
-      {
-        apikey: key,
-        Authorization: `Bearer ${key}`,
-        'Content-Type': 'application/json',
-        Prefer: 'return=representation'
-      },
-      options.headers || {}
-    );
-    const res = await fetch(`${url}/rest/v1/${path}`, Object.assign({}, options, { headers }));
-    if (!res.ok) {
-      const errText = await res.text();
-      throw new Error(`Supabase Error (${res.status}): ${errText}`);
-    }
-    if (res.status === 204) return null;
-    return res.json();
-  }
-
-  window.SupabaseSync = {
-    isEnabled() {
-      return getCreds().enabled;
-    },
-    async pullTasks() {
-      const { enabled, workspace } = getCreds();
-      if (!enabled) return null;
-      return sbFetch(`command_tasks?workspace_id=eq.${encodeURIComponent(workspace)}&order=created_at.asc`);
-    },
-    async insertTask(task) {
-      const { enabled, workspace } = getCreds();
-      if (!enabled) return null;
-      return sbFetch('command_tasks', {
-        method: 'POST',
-        body: JSON.stringify({
-          id: task.id,
-          workspace_id: workspace,
-          text: task.text,
-          done: Boolean(task.done)
-        })
-      });
-    },
-    async updateTask(id, done) {
-      const { enabled } = getCreds();
-      if (!enabled) return null;
-      return sbFetch(`command_tasks?id=eq.${encodeURIComponent(id)}`, {
-        method: 'PATCH',
-        body: JSON.stringify({ done: Boolean(done) })
-      });
-    },
-    async deleteTask(id) {
-      const { enabled } = getCreds();
-      if (!enabled) return null;
-      return sbFetch(`command_tasks?id=eq.${encodeURIComponent(id)}`, {
-        method: 'DELETE'
-      });
-    },
-    async pullSnippets() {
-      const { enabled, workspace } = getCreds();
-      if (!enabled) return null;
-      return sbFetch(`command_snippets?workspace_id=eq.${encodeURIComponent(workspace)}&order=created_at.asc`);
-    },
-    async insertSnippet(snippet) {
-      const { enabled, workspace } = getCreds();
-      if (!enabled) return null;
-      return sbFetch('command_snippets', {
-        method: 'POST',
-        body: JSON.stringify({
-          id: snippet.id,
-          workspace_id: workspace,
-          label: snippet.label,
-          content: snippet.content
-        })
-      });
-    },
-    async deleteSnippet(id) {
-      const { enabled } = getCreds();
-      if (!enabled) return null;
-      return sbFetch(`command_snippets?id=eq.${encodeURIComponent(id)}`, {
-        method: 'DELETE'
-      });
-    }
-  };
-})();
-
-// 3. محرك الذكاء الاصطناعي Gemini 3.5 Flash-Lite + الصوت الطبيعي الحي والحوار المفتوح
-(function () {
-  const { STORAGE_KEYS, DEFAULTS } = window.CommandConfig;
-  let audioCtx = null;
-  let activeSource = null;
-
-  function getSettings() {
-    return {
-      apiKey: (localStorage.getItem(STORAGE_KEYS.GEMINI_KEY) || '').trim(),
-      model: localStorage.getItem(STORAGE_KEYS.GEMINI_MODEL) || DEFAULTS.MODEL,
-      voice: localStorage.getItem(STORAGE_KEYS.GEMINI_VOICE) || DEFAULTS.VOICE
+    const PRAYER_NAMES = {
+      Fajr: 'الفجر',
+      Dhuhr: 'الظهر',
+      Asr: 'العصر',
+      Maghrib: 'المغرب',
+      Isha: 'العشاء'
     };
-  }
 
-  function stopSpeaking() {
-    if (activeSource) {
-      try { activeSource.stop(); } catch (_) {}
-      activeSource = null;
-    }
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-    }
-  }
+    let prayerTimings = {
+      Fajr: '05:27',
+      Dhuhr: '12:16',
+      Asr: '15:18',
+      Maghrib: '17:39',
+      Isha: '19:09'
+    };
 
-  function base64ToArrayBuffer(base64) {
-    const binary = atob(base64);
-    const len = binary.length;
-    const bytes = new Uint8Array(len);
-    for (let i = 0; i < len; i++) bytes[i] = binary.charCodeAt(i);
-    return bytes.buffer;
-  }
-
-  async function playPcmOrAudioBuffer(base64Data, mimeType) {
-    if (!audioCtx) {
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      audioCtx = new Ctx();
-    }
-    if (audioCtx.state === 'suspended') {
-      await audioCtx.resume();
-    }
-    const rawBuffer = base64ToArrayBuffer(base64Data);
-
-    if (mimeType && !mimeType.includes('pcm') && !mimeType.includes('L16')) {
-      const decoded = await audioCtx.decodeAudioData(rawBuffer.slice(0));
-      return new Promise((resolve) => {
-        const src = audioCtx.createBufferSource();
-        src.buffer = decoded;
-        src.connect(audioCtx.destination);
-        activeSource = src;
-        src.onended = () => { activeSource = null; resolve(); };
-        src.start(0);
-      });
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2800);
     }
 
-    const view = new DataView(rawBuffer);
-    const sampleCount = Math.floor(rawBuffer.byteLength / 2);
-    const audioBuffer = audioCtx.createBuffer(1, sampleCount, 24000);
-    const channelData = audioBuffer.getChannelData(0);
-    for (let i = 0; i < sampleCount; i++) {
-      const int16 = view.getInt16(i * 2, true);
-      channelData[i] = int16 / 32768;
+    function format12h(time24) {
+      const [hStr, mStr] = time24.split(':');
+      let h = parseInt(hStr, 10);
+      const suffix = h >= 12 ? 'م' : 'ص';
+      h = h % 12 || 12;
+      return `${h}:${mStr} ${suffix}`;
     }
 
-    return new Promise((resolve) => {
-      const src = audioCtx.createBufferSource();
-      src.buffer = audioBuffer;
-      src.connect(audioCtx.destination);
-      activeSource = src;
-      src.onended = () => { activeSource = null; resolve(); };
-      src.start(0);
-    });
-  }
+    function renderPrayers() {
+      const list = document.getElementById('prayer-list');
+      const now = new Date();
+      const taifNow = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Riyadh' }));
+      const currentMins = taifNow.getHours() * 60 + taifNow.getMinutes();
 
-  function speakBrowserFallback(text) {
-    return new Promise((resolve) => {
-      if (!('speechSynthesis' in window)) {
-        resolve();
-        return;
+      let nextKey = null;
+      let diffMins = 0;
+
+      for (const key of Object.keys(PRAYER_NAMES)) {
+        const [h, m] = prayerTimings[key].split(':').map(Number);
+        const pMins = h * 60 + m;
+        if (pMins > currentMins) {
+          nextKey = key;
+          diffMins = pMins - currentMins;
+          break;
+        }
       }
+
+      if (!nextKey) {
+        nextKey = 'Fajr';
+        const [h, m] = prayerTimings.Fajr.split(':').map(Number);
+        diffMins = (24 * 60 - currentMins) + (h * 60 + m);
+      }
+
+      const hrs = Math.floor(diffMins / 60);
+      const mins = diffMins % 60;
+      document.getElementById('next-prayer-banner').textContent =
+        `الصلاة القادمة: ${PRAYER_NAMES[nextKey]} (${format12h(prayerTimings[nextKey])}) • باقي ${hrs} س و ${mins} د`;
+
+      list.innerHTML = Object.keys(PRAYER_NAMES).map(key => `
+        <div class="prayer-item ${key === nextKey ? 'active' : ''}">
+          ${PRAYER_NAMES[key]}
+          <strong>${format12h(prayerTimings[key])}</strong>
+        </div>
+      `).join('');
+    }
+
+    async function fetchTaifPrayers() {
+      try {
+        const res = await fetch('https://api.aladhan.com/v1/timingsByCity?city=Taif&country=Saudi%20Arabia&method=4');
+        const data = await res.json();
+        if (data && data.data && data.data.timings) {
+          const t = data.data.timings;
+          prayerTimings = {
+            Fajr: t.Fajr.slice(0, 5),
+            Dhuhr: t.Dhuhr.slice(0, 5),
+            Asr: t.Asr.slice(0, 5),
+            Maghrib: t.Maghrib.slice(0, 5),
+            Isha: t.Isha.slice(0, 5)
+          };
+          const h = data.data.date.hijri;
+          document.getElementById('main-date').textContent =
+            `${h.weekday.ar}، ${h.day} ${h.month.ar} ${h.year} هـ • الطائف`;
+        }
+      } catch (e) {
+        document.getElementById('main-date').textContent =
+          new Date().toLocaleDateString('ar-SA-u-ca-islamic', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ' • الطائف';
+      }
+      renderPrayers();
+    }
+
+    function updateClocks() {
+      const now = new Date();
+      document.getElementById('main-clock').textContent =
+        now.toLocaleTimeString('en-US', { timeZone: 'Asia/Riyadh', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+      document.getElementById('clock-taif').textContent =
+        now.toLocaleTimeString('en-US', { timeZone: 'Asia/Riyadh', hour: '2-digit', minute: '2-digit', hour12: true });
+      document.getElementById('clock-london').textContent =
+        now.toLocaleTimeString('en-US', { timeZone: 'Europe/London', hour: '2-digit', minute: '2-digit', hour12: true });
+      document.getElementById('clock-tunis').textContent =
+        now.toLocaleTimeString('en-US', { timeZone: 'Africa/Tunis', hour: '2-digit', minute: '2-digit', hour12: true });
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = 'ar-SA';
-      utter.rate = 1.02;
-      const voices = window.speechSynthesis.getVoices();
-      const arVoice = voices.find((v) => v.lang && v.lang.startsWith('ar'));
-      if (arVoice) utter.voice = arVoice;
-      utter.onend = () => resolve();
-      utter.onerror = () => resolve();
+      const orb = document.getElementById('gemini-orb');
+      orb.classList.add('speaking');
+      utter.onend = () => orb.classList.remove('speaking');
       window.speechSynthesis.speak(utter);
-    });
-  }
+    }
 
-  window.GeminiEngine = {
-    getSettings,
-    stopSpeaking,
+    function speakBriefing() {
+      const banner = document.getElementById('next-prayer-banner').textContent;
+      const msg = `حياك الله يا أبو أحمد. ${banner}`;
+      speakText(msg);
+      showToast('جاري قراءة الموجز الصوتي...');
+    }
 
-    async askText(prompt, systemContext = '') {
-      const { apiKey, model } = getSettings();
+    function appendMsg(text, role) {
+      const feed = document.getElementById('chat-feed');
+      const div = document.createElement('div');
+      div.className = `msg ${role}`;
+      div.textContent = text;
+      feed.appendChild(div);
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function clearChat() {
+      document.getElementById('chat-feed').innerHTML =
+        '<div class="msg ai">تم مسح المحادثة. أنا جاهز لأي استفسار يا أبو أحمد.</div>';
+    }
+
+    async function sendMessage(overrideText) {
+      const input = document.getElementById('chat-input');
+      const text = (overrideText || input.value).trim();
+      if (!text) return;
+      if (!overrideText) input.value = '';
+
+      appendMsg(text, 'user');
+      const apiKey = localStorage.getItem('gemini_api_key');
+      const orb = document.getElementById('gemini-orb');
+      const status = document.getElementById('orb-status');
+
       if (!apiKey) {
-        throw new Error('MISSING_API_KEY');
-      }
-
-      const fullSystem =
-        'أنت المساعد الشخصي الذكي لأبي أحمد في لوحة القيادة الخاصة به بالطائف. ' +
-        'أجب باللغة العربية بأسلوب ودود، عملي، وموجز يناسب القراءة الصوتية السريعة. ' +
-        systemContext;
-
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: fullSystem }] },
-          contents: [{ role: 'user', parts: [{ text: prompt }] }],
-          generationConfig: {
-            temperature: 0.7,
-            maxOutputTokens: 450
-          }
-        })
-      });
-
-      const data = await res.json();
-      if (!res.ok) {
-        const msg = data?.error?.message || `خطأ من الخادم (${res.status})`;
-        throw new Error(msg);
-      }
-
-      const reply = data?.candidates?.[0]?.content?.parts?.map((p) => p.text).join('') || 'لم يصل رد نصي.';
-      return reply.trim();
-    },
-
-    async speak(text, onStateChange) {
-      stopSpeaking();
-      const cleanText = text.replace(/[*#_`]/g, '').trim();
-      if (!cleanText) return;
-
-      if (onStateChange) onStateChange('speaking');
-
-      const { apiKey, voice } = getSettings();
-      if (apiKey) {
-        try {
-          const audioModels = ['gemini-2.5-flash-preview-tts', 'gemini-2.5-flash'];
-          for (const aModel of audioModels) {
-            const url = `https://generativelanguage.googleapis.com/v1beta/models/${aModel}:generateContent?key=${encodeURIComponent(apiKey)}`;
-            const res = await fetch(url, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                contents: [{ parts: [{ text: `اقرأ النص التالي بنبرة عربية طبيعية وواضحة دون إضافات: ${cleanText}` }] }],
-                generationConfig: {
-                  responseModalities: ['AUDIO'],
-                  speechConfig: {
-                    voiceConfig: {
-                      prebuiltVoiceConfig: { voiceName: voice }
-                    }
-                  }
-                }
-              })
-            });
-
-            if (res.ok) {
-              const data = await res.json();
-              const parts = data?.candidates?.[0]?.content?.parts || [];
-              const audioPart = parts.find((p) => p.inlineData && p.inlineData.data);
-              if (audioPart) {
-                await playPcmOrAudioBuffer(audioPart.inlineData.data, audioPart.inlineData.mimeType || 'audio/pcm');
-                if (onStateChange) onStateChange('idle');
-                return;
-              }
-            }
-          }
-        } catch (err) {
-          console.warn('Fallback to browser TTS:', err);
-        }
-      }
-
-      await speakBrowserFallback(cleanText);
-      if (onStateChange) onStateChange('idle');
-    }
-  };
-})();
-
-// 4. المنطق الرئيسي للوحة قيادة أبو أحمد
-(function () {
-  const { STORAGE_KEYS, DEFAULTS, IPAD_SHORTCUTS } = window.CommandConfig;
-
-  let tasks = [];
-  let snippets = [];
-  let liveSessionActive = false;
-  let recognition = null;
-  let focusInterval = null;
-  let focusRemaining = 25 * 60;
-  let ambientCtx = null;
-  let ambientNode = null;
-  let lastLatencyMs = 24;
-  let batteryPercentText = 'متصل بالتيار / جاهز';
-
-  const $ = (id) => document.getElementById(id);
-
-  function showToast(msg) {
-    const el = $('toast');
-    el.textContent = msg;
-    el.classList.add('show');
-    clearTimeout(el._t);
-    el._t = setTimeout(() => el.classList.remove('show'), 3200);
-  }
-
-  function uuid() {
-    if (crypto && crypto.randomUUID) return crypto.randomUUID();
-    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
-      const r = (Math.random() * 16) | 0;
-      const v = c === 'x' ? r : (r & 0x3) | 0x8;
-      return v.toString(16);
-    });
-  }
-
-  function computeTaifPrayers(date) {
-    const lat = DEFAULTS.LAT * (Math.PI / 180);
-    const lng = DEFAULTS.LNG;
-    const tz = DEFAULTS.TZ_OFFSET;
-
-    const start = new Date(date.getFullYear(), 0, 0);
-    const dayOfYear = Math.floor((date - start) / 86400000);
-    const g = ((2 * Math.PI) / 365.25) * (dayOfYear - 1);
-
-    const decl =
-      0.006918 -
-      0.399912 * Math.cos(g) +
-      0.070257 * Math.sin(g) -
-      0.006758 * Math.cos(2 * g) +
-      0.000907 * Math.sin(2 * g);
-
-    const eqTime =
-      229.18 *
-      (0.000075 +
-        0.001868 * Math.cos(g) -
-        0.032077 * Math.sin(g) -
-        0.014615 * Math.cos(2 * g) -
-        0.040849 * Math.sin(2 * g));
-
-    const noon = 12 + tz - lng / 15 - eqTime / 60;
-
-    function hourAngle(angleDeg) {
-      const rad = angleDeg * (Math.PI / 180);
-      const cosH = (Math.sin(rad) - Math.sin(lat) * Math.sin(decl)) / (Math.cos(lat) * Math.cos(decl));
-      const clamped = Math.max(-1, Math.min(1, cosH));
-      return (Math.acos(clamped) * 180) / Math.PI / 15;
-    }
-
-    const fajr = noon - hourAngle(-18.5);
-    const dhuhr = noon + 0.03;
-    const asrShadow = 1 + Math.tan(Math.abs(lat - decl));
-    const asrAngle = (Math.atan(1 / asrShadow) * 180) / Math.PI;
-    const asr = noon + hourAngle(asrAngle);
-    const maghrib = noon + hourAngle(-0.833);
-    const isha = maghrib + 1.5;
-
-    function fmt(decHour) {
-      const totalMins = Math.round(decHour * 60);
-      const h24 = ((Math.floor(totalMins / 60) % 24) + 24) % 24;
-      const m = ((totalMins % 60) + 60) % 60;
-      const period = h24 >= 12 ? 'م' : 'ص';
-      const h12 = h24 % 12 || 12;
-      return {
-        h24,
-        m,
-        totalMins: h24 * 60 + m,
-        label: `${h12}:${String(m).padStart(2, '0')} ${period}`
-      };
-    }
-
-    return [
-      { key: 'fajr', name: 'الفجر', ...fmt(fajr) },
-      { key: 'dhuhr', name: 'الظهر', ...fmt(dhuhr) },
-      { key: 'asr', name: 'العصر', ...fmt(asr) },
-      { key: 'maghrib', name: 'المغرب', ...fmt(maghrib) },
-      { key: 'isha', name: 'العشاء', ...fmt(isha) }
-    ];
-  }
-
-  function updateClocksAndPrayers() {
-    const now = new Date();
-    const taifTime = now.toLocaleTimeString('ar-SA', {
-      timeZone: 'Asia/Riyadh',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit'
-    });
-    $('main-clock').textContent = taifTime;
-
-    const hijri = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', {
-      weekday: 'long',
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric'
-    }).format(now);
-    $('main-date').textContent = `${hijri} • الطائف`;
-
-    $('clock-taif').textContent = now.toLocaleTimeString('en-US', {
-      timeZone: 'Asia/Riyadh',
-      hour: '2-digit',
-      minute: '2-digit'
-    });
-    $('clock-london').textContent = now.toLocaleTimeString('en-US', {
-      timeZone: 'Europe/London',
-      hour: '2-digit',
-      minute: '2-digit'
-    });
-    $('clock-tunis').textContent = now.toLocaleTimeString('en-US', {
-      timeZone: 'Africa/Tunis',
-      hour: '2-digit',
-      minute: '2-digit'
-    });
-
-    const prayers = computeTaifPrayers(now);
-    const riyadhParts = new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Asia/Riyadh',
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: false
-    }).formatToParts(now);
-    const curH = Number(riyadhParts.find((p) => p.type === 'hour').value);
-    const curM = Number(riyadhParts.find((p) => p.type === 'minute').value);
-    const nowMins = curH * 60 + curM;
-
-    let nextP = prayers.find((p) => p.totalMins > nowMins);
-    let diffMins = 0;
-    if (nextP) {
-      diffMins = nextP.totalMins - nowMins;
-    } else {
-      nextP = prayers[0];
-      diffMins = 24 * 60 - nowMins + nextP.totalMins;
-    }
-
-    const remH = Math.floor(diffMins / 60);
-    const remM = diffMins % 60;
-    const remStr = remH > 0 ? `${remH} س و ${remM} د` : `${remM} دقيقة`;
-    $('next-prayer-name').textContent = `الصلاة القادمة: ${nextP.name} (${nextP.label})`;
-    $('next-prayer-rem').textContent = `باقي ${remStr}`;
-
-    const listEl = $('prayer-list');
-    listEl.innerHTML = prayers
-      .map(
-        (p) => `
-        <div class="prayer-item ${p.key === nextP.key ? 'active' : ''}">
-          <span>${p.name}</span>
-          <strong>${p.label}</strong>
-        </div>`
-      )
-      .join('');
-  }
-
-  async function initTelemetry() {
-    if ('getBattery' in navigator) {
-      try {
-        const bat = await navigator.getBattery();
-        const refreshBat = () => {
-          const pct = Math.round(bat.level * 100);
-          batteryPercentText = `${pct}% ${bat.charging ? '(يشحن ⚡)' : ''}`;
-          $('battery-val').textContent = `${pct}%`;
-          $('battery-sub').textContent = bat.charging ? 'متصل بالشاحن' : 'طاقة البطارية';
-        };
-        refreshBat();
-        bat.addEventListener('levelchange', refreshBat);
-        bat.addEventListener('chargingchange', refreshBat);
-      } catch (_) {}
-    } else {
-      $('battery-val').textContent = 'iPadOS';
-      $('battery-sub').textContent = 'شريحة M1 جاهزة';
-    }
-
-    async function measurePing() {
-      const t0 = performance.now();
-      try {
-        await fetch(location.pathname + '?ping=' + Date.now(), { method: 'HEAD', cache: 'no-store' });
-        lastLatencyMs = Math.max(4, Math.round(performance.now() - t0));
-        $('net-val').textContent = `${lastLatencyMs} ms`;
-        $('net-sub').textContent = navigator.onLine ? 'اتصال مستقر' : 'وضع محلي';
-      } catch (_) {
-        $('net-val').textContent = 'محلي';
-        $('net-sub').textContent = 'يعمل بدون إنترنت';
-      }
-    }
-    measurePing();
-    setInterval(measurePing, 15000);
-  }
-
-  async function loadTasksAndSnippets() {
-    try {
-      tasks = JSON.parse(localStorage.getItem(STORAGE_KEYS.TASKS) || '[]');
-    } catch (_) {
-      tasks = [];
-    }
-    if (tasks.length === 0) {
-      tasks = [
-        { id: uuid(), text: 'مراجعة إعدادات لوحة القيادة على الآيباد', done: false },
-        { id: uuid(), text: 'تجهيز تغطية الفعالية القادمة', done: false }
-      ];
-      localStorage.setItem(STORAGE_KEYS.TASKS, JSON.stringify(tasks));
-    }
-
-    try {
-      snippets = JSON.parse(localStorage.getItem(STORAGE_KEYS.SNIPPETS) || '[]');
-    } catch (_) {
-      snippets = [];
-    }
-    if (snippets.length === 0) {
-      snippets = [
-        { id: uuid(), label: 'وسوم الخمري كام', content: '#الخمري_كام #الطائف #تصوير_سينمائي' },
-        { id: uuid(), label: 'طلب تلخيص', content: 'لخص لي هذا النص في 3 نقاط واضحة ومباشرة:' }
-      ];
-      localStorage.setItem(STORAGE_KEYS.SNIPPETS, JSON.stringify(snippets));
-    }
-
-    renderTasks();
-    renderSnippets();
-    updateCloudBadge();
-
-    if (window.SupabaseSync.isEnabled()) {
-      try {
-        const [remoteTasks, remoteSnippets] = await Promise.all([
-          window.SupabaseSync.pullTasks(),
-          window.SupabaseSync.pullSnippets()
-        ]);
-        if (Array.isArray(remoteTasks)) {
-          tasks = remoteTasks;
-          localStorage.setItem(STORAGE_KEYS.TASKS, JSON.stringify(tasks));
-          renderTasks();
-        }
-        if (Array.isArray(remoteSnippets) && remoteSnippets.length > 0) {
-          snippets = remoteSnippets;
-          localStorage.setItem(STORAGE_KEYS.SNIPPETS, JSON.stringify(snippets));
-          renderSnippets();
-        }
-      } catch (err) {
-        console.warn('Supabase sync pull skipped:', err.message);
-      }
-    }
-  }
-
-  function updateCloudBadge() {
-    const badge = $('sync-status-pill');
-    if (window.SupabaseSync.isEnabled()) {
-      badge.textContent = '☁️ مزامنة Supabase مفعّلة';
-      badge.classList.add('cloud-active');
-    } else {
-      badge.textContent = '💾 حفظ محلي على الجهاز';
-      badge.classList.remove('cloud-active');
-    }
-  }
-
-  function renderTasks() {
-    const ul = $('task-list');
-    ul.innerHTML = tasks
-      .map(
-        (t) => `
-        <li class="task-item ${t.done ? 'done' : ''}">
-          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;flex:1;">
-            <input type="checkbox" ${t.done ? 'checked' : ''} data-toggle-task="${t.id}" />
-            <span>${escapeHtml(t.text)}</span>
-          </label>
-          <button class="btn-glass" style="padding:4px 8px;font-size:0.75rem;" data-del-task="${t.id}">✕</button>
-        </li>`
-      )
-      .join('');
-  }
-
-  function renderSnippets() {
-    const box = $('snippets-list');
-    box.innerHTML = snippets
-      .map(
-        (s) => `
-        <div class="snippet-item">
-          <div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
-            <strong>${escapeHtml(s.label)}</strong>
-            <div style="color:var(--text-muted);font-size:0.75rem;">${escapeHtml(s.content)}</div>
-          </div>
-          <div style="display:flex;gap:4px;">
-            <button class="btn-glass" style="padding:4px 8px;font-size:0.75rem;" data-copy-snip="${s.id}">نسخ</button>
-            <button class="btn-glass" style="padding:4px 7px;font-size:0.75rem;" data-del-snip="${s.id}">✕</button>
-          </div>
-        </div>`
-      )
-      .join('');
-  }
-
-  function escapeHtml(str) {
-    return String(str).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-  }
-
-  function speakCardSummary(cardType) {
-    let summary = '';
-    if (cardType === 'prayer') {
-      const nextP = $('next-prayer-name').textContent;
-      const remP = $('next-prayer-rem').textContent;
-      summary = `الساعة الآن في الطائف ${$('main-clock').textContent}. ${nextP}، و${remP}.`;
-    } else if (cardType === 'world') {
-      summary = `توقيت الطائف ${$('clock-taif').textContent}، وتوقيت لندن ${$('clock-london').textContent}، وتوقيت تونس ${$('clock-tunis').textContent}.`;
-    } else if (cardType === 'telemetry') {
-      summary = `حالة الجهاز ممتازة، ${batteryPercentText}، وزمن استجابة الشبكة ${lastLatencyMs} مللي ثانية.`;
-    } else if (cardType === 'tasks') {
-      const pending = tasks.filter((t) => !t.done);
-      if (pending.length === 0) {
-        summary = 'لا توجد لديك مهام معلقة حالياً، يومك منظم بالكامل يا أبو أحمد.';
-      } else {
-        const list = pending.slice(0, 3).map((t) => t.text).join('، و');
-        summary = `لديك ${pending.length} مهام قادمة، أهمها: ${list}.`;
-      }
-    } else if (cardType === 'briefing') {
-      const pending = tasks.filter((t) => !t.done);
-      const nextP = $('next-prayer-name').textContent;
-      const remP = $('next-prayer-rem').textContent;
-      summary =
-        `أهلاً بك يا أبو أحمد. ${nextP} و${remP}. ` +
-        `الشبكة مستقرة بسرعة استجابة ${lastLatencyMs} مللي ثانية. ` +
-        (pending.length > 0 ? `ولديك ${pending.length} مهام مسجلة، أولها: ${pending[0].text}.` : 'قائمة مهامك خالية وجاهزة.');
-    }
-
-    if (summary) {
-      setOrbState('speaking', 'جيميناي يقرأ التقرير...');
-      window.GeminiEngine.speak(summary, (st) => {
-        if (st === 'idle') setOrbState('idle', 'اضغط على الدائرة لبدء الحوار الحي');
-      });
-    }
-  }
-
-  function setOrbState(state, statusText) {
-    const orb = $('gemini-orb');
-    orb.classList.remove('listening', 'thinking', 'speaking');
-    if (state !== 'idle') orb.classList.add(state);
-    if (statusText) $('orb-status').textContent = statusText;
-  }
-
-  function appendChat(role, text) {
-    const feed = $('chat-feed');
-    const div = document.createElement('div');
-    div.className = `msg ${role}`;
-    div.textContent = text;
-    feed.appendChild(div);
-    feed.scrollTop = feed.scrollHeight;
-  }
-
-  async function handleUserPrompt(promptText, autoResumeListening = false) {
-    const clean = promptText.trim();
-    if (!clean) return;
-    appendChat('user', clean);
-    setOrbState('thinking', 'جيميناي يفكر...');
-
-    const pendingTasks = tasks.filter((t) => !t.done).map((t) => t.text).join(' | ');
-    const context = `الوقت الحالي: ${$('main-clock').textContent}. ${$('next-prayer-name').textContent}. المهام الحالية: ${pendingTasks || 'لا يوجد'}.`;
-
-    try {
-      const reply = await window.GeminiEngine.askText(clean, context);
-      appendChat('ai', reply);
-      await window.GeminiEngine.speak(reply, (st) => {
-        if (st === 'speaking') setOrbState('speaking', 'جيميناي يتحدث الآن...');
-      });
-    } catch (err) {
-      if (err.message === 'MISSING_API_KEY') {
-        appendChat('ai', 'يرجى إدخال مفتاح Gemini API أولاً من زر ⚙️ الإعدادات في الأعلى.');
-        openSettingsModal();
-        liveSessionActive = false;
-      } else {
-        appendChat('ai', `تنبيه: ${err.message}`);
-      }
-    }
-
-    if (liveSessionActive && autoResumeListening) {
-      startVoiceRecognition(true);
-    } else {
-      setOrbState('idle', 'اضغط على الدائرة لبدء الحوار الحي');
-    }
-  }
-
-  function startVoiceRecognition(isLiveLoop = false) {
-    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRec) {
-      showToast('متصفحك لا يدعم التعرف الصوتي المباشر، يمكنك الكتابة في المربع.');
-      liveSessionActive = false;
-      setOrbState('idle', 'اضغط على الدائرة لبدء الحوار الحي');
-      return;
-    }
-
-    if (recognition) {
-      try { recognition.abort(); } catch (_) {}
-    }
-
-    recognition = new SpeechRec();
-    recognition.lang = 'ar-SA';
-    recognition.interimResults = false;
-    recognition.maxAlternatives = 1;
-
-    setOrbState('listening', isLiveLoop ? 'الحوار الحي مفتوح — تفضل بالكلام...' : 'أستمع إليك الآن...');
-
-    recognition.onresult = (event) => {
-      const transcript = event.results[0][0].transcript;
-      handleUserPrompt(transcript, isLiveLoop);
-    };
-
-    recognition.onerror = (event) => {
-      if (event.error === 'no-speech' && liveSessionActive && isLiveLoop) {
-        startVoiceRecognition(true);
+        const reply = 'يرجى إضافة مفتاح Gemini API من زر (⚙️ الإعدادات) في الأعلى لتفعيل الرد الذكي المباشر.';
+        appendMsg(reply, 'ai');
         return;
       }
-      liveSessionActive = false;
-      setOrbState('idle', 'تم إيقاف الاستماع');
-    };
 
-    recognition.onend = () => {
-      if (!liveSessionActive && $('gemini-orb').classList.contains('listening')) {
-        setOrbState('idle', 'اضغط على الدائرة لبدء الحوار الحي');
+      orb.classList.add('thinking');
+      status.textContent = 'جاري التفكير...';
+
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: `أجب باختصار وود باللهجة السعودية أو العربية الواضحة بصفتك مساعد أبو أحمد في مركز القيادة: ${text}` }] }]
+          })
+        });
+        const data = await res.json();
+        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'تعذر الحصول على رد، تأكد من صلاحية المفتاح.';
+        appendMsg(reply, 'ai');
+        speakText(reply);
+      } catch (err) {
+        appendMsg('حدث خطأ في الاتصال بالشبكة.', 'ai');
+      } finally {
+        orb.classList.remove('thinking');
+        status.textContent = 'اضغط على الكرة للتحدث أو اكتب بالأسفل';
       }
-    };
+    }
 
-    try {
-      recognition.start();
-    } catch (_) {}
-  }
-
-  function toggleLiveConversation() {
-    if (liveSessionActive) {
-      liveSessionActive = false;
-      window.GeminiEngine.stopSpeaking();
-      if (recognition) {
-        try { recognition.abort(); } catch (_) {}
+    function startVoiceInput() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        showToast('المتصفح لا يدعم الإدخال الصوتي المباشر، استخدم مربع الكتابة');
+        return;
       }
-      setOrbState('idle', 'تم إيقاف الحوار الحي');
-      showToast('تم إيقاف الجلسة الصوتية');
-    } else {
-      liveSessionActive = true;
-      showToast('بدأ الحوار الحي مع جيميناي 🎙️');
-      startVoiceRecognition(true);
+      const rec = new SpeechRec();
+      rec.lang = 'ar-SA';
+      const orb = document.getElementById('gemini-orb');
+      const status = document.getElementById('orb-status');
+
+      orb.classList.add('listening');
+      status.textContent = 'أستمع إليك الآن...';
+
+      rec.onresult = (e) => {
+        const transcript = e.results[0][0].transcript;
+        sendMessage(transcript);
+      };
+      rec.onerror = () => {
+        orb.classList.remove('listening');
+        status.textContent = 'اضغط على الكرة للتحدث أو اكتب بالأسفل';
+      };
+      rec.onend = () => {
+        orb.classList.remove('listening');
+      };
+      rec.start();
     }
-  }
 
-  function extractYouTubeId(input) {
-    const reg = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
-    const match = input.match(reg);
-    return match ? match[1] : null;
-  }
-
-  function handleYouTubeAction() {
-    const query = $('yt-input').value.trim();
-    const wrap = $('yt-frame-wrap');
-    if (!query) {
-      showToast('اكتب كلمة بحث أو الصق رابط يوتيوب');
-      return;
-    }
-
-    const videoId = extractYouTubeId(query);
-    const isHttp = location.protocol.startsWith('http');
-
-    if (videoId && isHttp) {
-      localStorage.setItem(STORAGE_KEYS.LAST_YT, videoId);
-      wrap.innerHTML = `
-        <iframe
-          src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen
-          referrerpolicy="strict-origin-when-cross-origin">
-        </iframe>`;
-    } else if (videoId && !isHttp) {
-      wrap.innerHTML = `
-        <div class="yt-placeholder">
-          <img src="https://img.youtube.com/vi/${videoId}/hqdefault.jpg" alt="معاينة" style="max-height:110px;border-radius:10px;margin-bottom:8px;" />
-          <div><a class="btn-primary" href="https://www.youtube.com/watch?v=${videoId}" target="_blank" rel="noopener">تشغيل المقطع في يوتيوب / PiP ▶️</a></div>
-        </div>`;
-    } else {
-      const searchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`;
-      wrap.innerHTML = `
-        <div class="yt-placeholder">
-          <p style="margin-bottom:10px;">نتائج البحث عن: <strong>${escapeHtml(query)}</strong></p>
-          <a class="btn-primary" href="${searchUrl}" target="_blank" rel="noopener">فتح نتائج البحث في يوتيوب 🔍</a>
-        </div>`;
-    }
-  }
-
-  async function handleClipboardAction(summarize = false) {
-    let clipText = '';
-    try {
-      clipText = await navigator.clipboard.readText();
-    } catch (_) {
-      clipText = $('clipboard-manual').value.trim();
-    }
-    if (!clipText) {
-      showToast('الحافظة فارغة أو محمية؛ الصق النص في المربع أدناه');
-      $('clipboard-manual').focus();
-      return;
-    }
-    $('clipboard-manual').value = clipText;
-    if (summarize) {
-      handleUserPrompt(`لخص لي النص التالي بصوت واضح ونقاط مختصرة:
-
-${clipText}`, false);
-    } else {
-      window.GeminiEngine.speak(clipText);
-    }
-  }
-
-  function updateFocusDisplay() {
-    const m = Math.floor(focusRemaining / 60);
-    const s = focusRemaining % 60;
-    $('focus-display').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-  }
-
-  function startFocusTimer(minutes) {
-    clearInterval(focusInterval);
-    if (minutes) focusRemaining = minutes * 60;
-    updateFocusDisplay();
-    focusInterval = setInterval(() => {
-      if (focusRemaining > 0) {
-        focusRemaining--;
-        updateFocusDisplay();
-      } else {
-        clearInterval(focusInterval);
-        window.GeminiEngine.speak('انتهى وقت جلسة التركيز يا أبو أحمد، أحسنت!');
+    function loadYoutube() {
+      const url = document.getElementById('yt-url').value.trim();
+      const match = url.match(/(?:v=|\/embed\/|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      if (!match) {
+        showToast('الرجاء لصق رابط يوتيوب صحيح');
+        return;
       }
-    }, 1000);
-    showToast('بدأ مؤقت التركيز ⏱️');
-  }
-
-  function toggleAmbientSound(mode) {
-    if (ambientNode) {
-      try { ambientNode.disconnect(); } catch (_) {}
-      ambientNode = null;
-    }
-    if (mode === 'off') {
-      showToast('تم إيقاف الصوت المحيطي');
-      return;
-    }
-    const Ctx = window.AudioContext || window.webkitAudioContext;
-    if (!ambientCtx) ambientCtx = new Ctx();
-    if (ambientCtx.state === 'suspended') ambientCtx.resume();
-
-    const bufferSize = 2 * ambientCtx.sampleRate;
-    const noiseBuffer = ambientCtx.createBuffer(1, bufferSize, ambientCtx.sampleRate);
-    const output = noiseBuffer.getChannelData(0);
-    let lastOut = 0.0;
-    for (let i = 0; i < bufferSize; i++) {
-      const white = Math.random() * 2 - 1;
-      output[i] = (lastOut + 0.02 * white) / 1.02;
-      lastOut = output[i];
-      output[i] *= mode === 'rain' ? 0.18 : 0.1;
+      document.getElementById('yt-container').innerHTML =
+        `<iframe src="https://www.youtube.com/embed/${match[1]}" allowfullscreen></iframe>`;
     }
 
-    const whiteNoise = ambientCtx.createBufferSource();
-    whiteNoise.buffer = noiseBuffer;
-    whiteNoise.loop = true;
+    let tasks = JSON.parse(localStorage.getItem('cmd_tasks') || '["مراجعة تغطيات الجمعية","تنظيم ملفات الفيديو"]');
 
-    const filter = ambientCtx.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.value = mode === 'rain' ? 850 : 320;
-
-    whiteNoise.connect(filter);
-    filter.connect(ambientCtx.destination);
-    whiteNoise.start(0);
-    ambientNode = filter;
-    showToast(mode === 'rain' ? 'تم تشغيل صوت المطر الهادئ 🌧️' : 'تم تشغيل موجات التركيز العميق 🎧');
-  }
-
-  function openSettingsModal() {
-    $('cfg-gemini-key').value = localStorage.getItem(STORAGE_KEYS.GEMINI_KEY) || '';
-    $('cfg-gemini-model').value = localStorage.getItem(STORAGE_KEYS.GEMINI_MODEL) || DEFAULTS.MODEL;
-    $('cfg-gemini-voice').value = localStorage.getItem(STORAGE_KEYS.GEMINI_VOICE) || DEFAULTS.VOICE;
-    $('cfg-sb-url').value = localStorage.getItem(STORAGE_KEYS.SUPABASE_URL) || '';
-    $('cfg-sb-anon').value = localStorage.getItem(STORAGE_KEYS.SUPABASE_ANON) || '';
-    $('settings-modal').classList.add('open');
-  }
-
-  function saveSettingsModal() {
-    localStorage.setItem(STORAGE_KEYS.GEMINI_KEY, $('cfg-gemini-key').value.trim());
-    localStorage.setItem(STORAGE_KEYS.GEMINI_MODEL, $('cfg-gemini-model').value);
-    localStorage.setItem(STORAGE_KEYS.GEMINI_VOICE, $('cfg-gemini-voice').value);
-    localStorage.setItem(STORAGE_KEYS.SUPABASE_URL, $('cfg-sb-url').value.trim());
-    localStorage.setItem(STORAGE_KEYS.SUPABASE_ANON, $('cfg-sb-anon').value.trim());
-    $('settings-modal').classList.remove('open');
-    showToast('تم حفظ الإعدادات بنجاح ✅');
-    loadTasksAndSnippets();
-  }
-
-  function initShortcutsGrid() {
-    const grid = $('ipad-apps-grid');
-    grid.innerHTML = IPAD_SHORTCUTS.map(
-      (app) => `
-        <a class="app-shortcut" href="${app.url}" data-fallback="${app.fallback}">
-          <span class="ico">${app.icon}</span>
-          <span>${app.name}</span>
-        </a>`
-    ).join('');
-  }
-
-  document.addEventListener('DOMContentLoaded', () => {
-    updateClocksAndPrayers();
-    setInterval(updateClocksAndPrayers, 1000);
-    initTelemetry();
-    initShortcutsGrid();
-    loadTasksAndSnippets();
-    updateFocusDisplay();
-
-    const savedYt = localStorage.getItem(STORAGE_KEYS.LAST_YT);
-    if (savedYt && location.protocol.startsWith('http')) {
-      $('yt-input').value = `https://youtu.be/${savedYt}`;
-      handleYouTubeAction();
+    function renderTasks() {
+      const ul = document.getElementById('task-list');
+      ul.innerHTML = tasks.map((t, i) => {
+        const text = typeof t === 'string' ? t : t.text;
+        const done = typeof t === 'object' && t.done;
+        return `
+          <li class="task-item ${done ? 'done' : ''}" onclick="toggleTask(${i})">
+            <span>${text}</span>
+            <button class="btn-glass" style="padding:2px 8px;font-size:0.75rem;" onclick="event.stopPropagation();deleteTask(${i})">✕</button>
+          </li>
+        `;
+      }).join('');
+      localStorage.setItem('cmd_tasks', JSON.stringify(tasks));
     }
 
-    $('btn-toggle-drawer').addEventListener('click', () => {
-      $('side-drawer').classList.add('open');
-      $('drawer-backdrop').classList.add('open');
-    });
-    const closeDrawer = () => {
-      $('side-drawer').classList.remove('open');
-      $('drawer-backdrop').classList.remove('open');
-    };
-    $('btn-close-drawer').addEventListener('click', closeDrawer);
-    $('drawer-backdrop').addEventListener('click', closeDrawer);
-
-    $('btn-briefing-top').addEventListener('click', () => speakCardSummary('briefing'));
-    $('btn-briefing-drawer').addEventListener('click', () => { closeDrawer(); speakCardSummary('briefing'); });
-    $('btn-open-settings').addEventListener('click', openSettingsModal);
-    $('btn-close-settings').addEventListener('click', () => $('settings-modal').classList.remove('open'));
-    $('btn-save-settings').addEventListener('click', saveSettingsModal);
-
-    document.querySelectorAll('[data-speak-card]').forEach((btn) => {
-      btn.addEventListener('click', () => speakCardSummary(btn.getAttribute('data-speak-card')));
-    });
-
-    $('gemini-orb').addEventListener('click', toggleLiveConversation);
-    $('btn-send-chat').addEventListener('click', () => {
-      const val = $('chat-input').value;
-      $('chat-input').value = '';
-      handleUserPrompt(val, false);
-    });
-    $('chat-input').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        const val = $('chat-input').value;
-        $('chat-input').value = '';
-        handleUserPrompt(val, false);
-      }
-    });
-    $('btn-mic-once').addEventListener('click', () => {
-      liveSessionActive = false;
-      startVoiceRecognition(false);
-    });
-
-    $('btn-yt-go').addEventListener('click', handleYouTubeAction);
-    $('yt-input').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') handleYouTubeAction();
-    });
-
-    $('btn-add-task').addEventListener('click', async () => {
-      const text = $('task-input').value.trim();
-      if (!text) return;
-      $('task-input').value = '';
-      const task = { id: uuid(), text, done: false };
-      tasks.push(task);
-      localStorage.setItem(STORAGE_KEYS.TASKS, JSON.stringify(tasks));
+    function addTask() {
+      const inp = document.getElementById('task-input');
+      const val = inp.value.trim();
+      if (!val) return;
+      tasks.unshift({ text: val, done: false });
+      inp.value = '';
       renderTasks();
-      try { await window.SupabaseSync.insertTask(task); } catch (_) {}
-    });
+    }
 
-    $('task-list').addEventListener('change', async (e) => {
-      const id = e.target.getAttribute('data-toggle-task');
-      if (!id) return;
-      const item = tasks.find((t) => t.id === id);
-      if (item) {
-        item.done = e.target.checked;
-        localStorage.setItem(STORAGE_KEYS.TASKS, JSON.stringify(tasks));
-        renderTasks();
-        try { await window.SupabaseSync.updateTask(id, item.done); } catch (_) {}
-      }
-    });
-
-    $('task-list').addEventListener('click', async (e) => {
-      const id = e.target.getAttribute('data-del-task');
-      if (!id) return;
-      tasks = tasks.filter((t) => t.id !== id);
-      localStorage.setItem(STORAGE_KEYS.TASKS, JSON.stringify(tasks));
+    function toggleTask(i) {
+      const cur = tasks[i];
+      tasks[i] = typeof cur === 'string' ? { text: cur, done: true } : { text: cur.text, done: !cur.done };
       renderTasks();
-      try { await window.SupabaseSync.deleteTask(id); } catch (_) {}
-    });
+    }
 
-    $('btn-clip-read').addEventListener('click', () => handleClipboardAction(false));
-    $('btn-clip-sum').addEventListener('click', () => handleClipboardAction(true));
+    function deleteTask(i) {
+      tasks.splice(i, 1);
+      renderTasks();
+    }
 
-    $('btn-focus-25').addEventListener('click', () => startFocusTimer(25));
-    $('btn-focus-45').addEventListener('click', () => startFocusTimer(45));
-    $('btn-focus-stop').addEventListener('click', () => {
-      clearInterval(focusInterval);
-      showToast('تم إيقاف المؤقت');
-    });
-    $('btn-amb-rain').addEventListener('click', () => toggleAmbientSound('rain'));
-    $('btn-amb-deep').addEventListener('click', () => toggleAmbientSound('deep'));
-    $('btn-amb-off').addEventListener('click', () => toggleAmbientSound('off'));
+    function toggleDrawer(open) {
+      document.getElementById('side-drawer').classList.toggle('open', open);
+      document.getElementById('drawer-backdrop').classList.toggle('open', open);
+    }
 
-    $('btn-add-snip').addEventListener('click', async () => {
-      const label = $('snip-label').value.trim();
-      const content = $('snip-content').value.trim();
-      if (!label || !content) return;
-      $('snip-label').value = '';
-      $('snip-content').value = '';
-      const snip = { id: uuid(), label, content };
-      snippets.push(snip);
-      localStorage.setItem(STORAGE_KEYS.SNIPPETS, JSON.stringify(snippets));
-      renderSnippets();
-      try { await window.SupabaseSync.insertSnippet(snip); } catch (_) {}
-    });
+    function openModal() {
+      document.getElementById('api-key-input').value = localStorage.getItem('gemini_api_key') || '';
+      document.getElementById('modal-backdrop').classList.add('open');
+    }
 
-    $('snippets-list').addEventListener('click', async (e) => {
-      const copyId = e.target.getAttribute('data-copy-snip');
-      if (copyId) {
-        const s = snippets.find((x) => x.id === copyId);
-        if (s) {
-          await navigator.clipboard.writeText(s.content);
-          showToast(`تم نسخ: ${s.label} 📋`);
-        }
-      }
-      const delId = e.target.getAttribute('data-del-snip');
-      if (delId) {
-        snippets = snippets.filter((x) => x.id !== delId);
-        localStorage.setItem(STORAGE_KEYS.SNIPPETS, JSON.stringify(snippets));
-        renderSnippets();
-        try { await window.SupabaseSync.deleteSnippet(delId); } catch (_) {}
-      }
-    });
-  });
-})();
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.remove('open');
+    }
+
+    function saveSettings() {
+      const key = document.getElementById('api-key-input').value.trim();
+      localStorage.setItem('gemini_api_key', key);
+      closeModal();
+      showToast('تم حفظ الإعدادات بنجاح');
+    }
+
+    function updateTelemetry() {
+      document.getElementById('net-status').textContent = navigator.onLine ? 'متصل' : 'غير متصل';
+      document.getElementById('screen-res').textContent = `${window.innerWidth} × ${window.innerHeight}`;
+    }
+
+    window.addEventListener('online', updateTelemetry);
+    window.addEventListener('offline', updateTelemetry);
+    window.addEventListener('resize', updateTelemetry);
+
+    fetchTaifPrayers();
+    updateClocks();
+    updateTelemetry();
+    renderTasks();
+    setInterval(updateClocks, 1000);
+    setInterval(renderPrayers, 60000);
   </script>
 </body>
 </html>
