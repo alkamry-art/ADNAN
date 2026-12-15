@@ -38,7 +38,6 @@ html, body {
   padding-bottom: env(safe-area-inset-bottom);
 }
 
-/* Header */
 .topbar {
   position: sticky;
   top: 0;
@@ -135,7 +134,6 @@ html, body {
   filter: brightness(1.1);
 }
 
-/* Main 3-Column Command Grid */
 .dashboard-grid {
   display: grid;
   grid-template-columns: 1fr 1.35fr 1fr;
@@ -151,7 +149,6 @@ html, body {
   gap: 18px;
 }
 
-/* Cards */
 .card {
   background: var(--bg-card);
   border: 1px solid var(--border-glass);
@@ -206,7 +203,6 @@ html, body {
   box-shadow: 0 0 14px rgba(56, 189, 248, 0.65);
 }
 
-/* Clock & Taif Prayer Times */
 .clock-digital {
   font-size: 2.35rem;
   font-weight: 800;
@@ -263,7 +259,6 @@ html, body {
   font-size: 0.82rem;
 }
 
-/* World Clocks */
 .world-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -291,7 +286,6 @@ html, body {
   color: var(--accent-cyan);
 }
 
-/* Center Gemini Core Orb & Live Chat */
 .orb-stage {
   display: flex;
   flex-direction: column;
@@ -411,7 +405,6 @@ html, body {
   border-color: var(--accent-cyan);
 }
 
-/* Mini YouTube Player */
 .yt-bar {
   display: flex;
   gap: 8px;
@@ -444,7 +437,6 @@ html, body {
   font-size: 0.85rem;
 }
 
-/* Telemetry & Radar */
 .telemetry-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -494,7 +486,6 @@ html, body {
   animation: spinSlow 3.5s linear infinite;
 }
 
-/* Tasks */
 .task-list {
   list-style: none;
   display: flex;
@@ -522,7 +513,6 @@ html, body {
   color: var(--text-muted);
 }
 
-/* Collapsible Side Drawer */
 .drawer-backdrop {
   position: fixed;
   inset: 0;
@@ -618,7 +608,6 @@ html, body {
   font-size: 0.82rem;
 }
 
-/* Modal */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -667,7 +656,6 @@ html, body {
   font-size: 0.9rem;
 }
 
-/* Toast Notification */
 .toast {
   position: fixed;
   bottom: 22px;
@@ -703,7 +691,6 @@ html, body {
   50% { opacity: 0.45; }
 }
 
-/* Responsive Breakpoints for iPad Landscape, iPad Portrait & Split View */
 @media (max-width: 1180px) {
   .dashboard-grid {
     grid-template-columns: 1fr 1.15fr;
