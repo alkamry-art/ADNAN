@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050811" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="قيادة أبو أحمد" />
+  <title>مركز القيادة الشخصي • أبو أحمد</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="apple-touch-icon" href="./assets/icon.svg" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+
+  <!-- الشريط العلوي -->
+  <header class="topbar">
+    <div class="brand-area">
+      <span class="brand-dot"></span>
+      <h1 class="brand-title">مركز القيادة • أبو أحمد</h1>
+      <span id="sync-status-pill" class="sync-pill">💾 حفظ محلي</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="btn-briefing-top" class="btn-glass" title="قراءة موجز اليوم بالصوت">🎙️ الموجز الصوتي</button>
+      <button id="btn-open-settings" class="btn-glass" title="إعدادات Gemini API و Supabase">⚙️ الإعدادات</button>
+      <button id="btn-toggle-drawer" class="btn-primary">☰ الأدوات والتطبيقات</button>
+    </div>
+  </header>
+
+  <!-- شبكة القيادة الرئيسية -->
+  <main class="dashboard-grid">
+
+    <!-- العمود الأيمن: الوقت ومواقيت الصلاة للطائف والساعات العالمية -->
+    <section class="col-stack col-right">
+      <article class="card">
+        <div class="card-header">
+          <h2 class="card-title">🕌 مواقيت الصلاة • الطائف</h2>
+          <button class="speak-btn" data-speak-card="prayer" title="نطق التوقيت والصلاة القادمة">🔊</button>
+        </div>
+        <div id="main-clock" class="clock-digital">--:--:--</div>
+        <div id="main-date" class="date-sub">جاري تحديث التقويم...</div>
+        <div class="next-prayer-banner">
+          <strong id="next-prayer-name">الصلاة القادمة: --</strong>
+          <span id="next-prayer-rem" style="color:var(--accent-emerald);font-weight:700;">--</span>
+        </div>
+        <div id="prayer-list" class="prayer-list"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h2 class="card-title">🌍 الساعات العالمية</h2>
+          <button class="speak-btn" data-speak-card="world" title="قراءة الساعات العالمية">🔊</button>
+        </div>
+        <div class="world-grid">
+          <div class="world-box">
+            <span>🇸🇦 الطائف</span>
+            <strong id="clock-taif">--:--</strong>
+          </div>
+          <div class="world-box">
+            <span>🇬🇧 لندن</span>
+            <strong id="clock-london">--:--</strong>
+          </div>
+          <div class="world-box">
+            <span>🇹🇳 تونس</span>
+            <strong id="clock-tunis">--:--</strong>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- العمود الأوسط: مجسم جيميناي التفاعلي + يوتيوب المصغر -->
+    <section class="col-stack col-center">
+      <article class="card">
+        <div class="card-header">
+          <h2 class="card-title">✨ مساعد جيميناي الصوتي المباشر</h2>
+          <span style="font-size:0.78rem;color:var(--text-muted);">اضغط الكرة للحوار المفتوح</span>
+        </div>
+
+        <div class="orb-stage">
+          <button id="gemini-orb" class="gemini-orb" title="انقر لبدء أو إيقاف الحوار الحي">
+            <span class="orb-icon">✦</span>
+          </button>
+          <div id="orb-status" class="orb-status">اضغط على الدائرة لبدء الحوار الحي</div>
+        </div>
+
+        <div id="chat-feed" class="chat-feed">
+          <div class="msg ai">حيّاك الله يا أبو أحمد! اضغط على الدائرة المضيئة للتحدث معي مباشرة، أو المس أيقونة 🔊 في أي بطاقة لقراءتها صوتياً.</div>
+        </div>
+
+        <div class="chat-controls">
+          <input id="chat-input" class="input-dark" type="text" placeholder="اكتب سؤالك أو أمرك هنا..." />
+          <button id="btn-mic-once" class="btn-glass" title="أمر صوتي سريع">🎙️</button>
+          <button id="btn-send-chat" class="btn-primary">إرسال</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h2 class="card-title">▶️ مشغل يوتيوب المصغر</h2>
+        </div>
+        <div class="yt-bar">
+          <input id="yt-input" class="input-dark" type="text" placeholder="ابحث في يوتيوب أو الصق رابط مقطع..." />
+          <button id="btn-yt-go" class="btn-primary">تشغيل</button>
+        </div>
+        <div id="yt-frame-wrap" class="yt-frame-wrap">
+          <div class="yt-placeholder">اكتب عنوان مقطع للبحث أو الصق رابط يوتيوب لتشغيله هنا مباشرة.</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- العمود الأيسر: حالة الجهاز ورادار الشبكة + المهام اليومية -->
+    <section class="col-stack col-left">
+      <article class="card">
+        <div class="card-header">
+          <h2 class="card-title">📡 العتاد ورادار الشبكة</h2>
+          <button class="speak-btn" data-speak-card="telemetry" title="قراءة حالة الجهاز والشبكة">🔊</button>
+        </div>
+        <div class="telemetry-row">
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="stat-box">
+              <div id="battery-val" class="stat-value">--</div>
+              <div id="battery-sub" class="stat-label">حالة الطاقة</div>
+            </div>
+            <div class="stat-box">
+              <div id="net-val" class="stat-value" style="color:var(--accent-cyan);">-- ms</div>
+              <div id="net-sub" class="stat-label">استجابة الشبكة</div>
+            </div>
+          </div>
+          <div class="radar-box" title="رادار الاتصال النشط">
+            <div class="radar-sweep"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h2 class="card-title">📋 المذكرة والمهام اليومية</h2>
+          <button class="speak-btn" data-speak-card="tasks" title="قراءة المهام صوتياً">🔊</button>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <input id="task-input" class="input-dark" type="text" placeholder="أضف مهمة أو ملاحظة جديدة..." />
+          <button id="btn-add-task" class="btn-primary">+</button>
+        </div>
+        <ul id="task-list" class="task-list"></ul>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- القائمة الجانبية القابلة للطي -->
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+  <aside id="side-drawer" class="side-drawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h2 style="font-size:1.05rem;">🧰 أدوات وتطبيقات الآيباد</h2>
+      <button id="btn-close-drawer" class="btn-glass">✕ إغلاق</button>
+    </div>
+
+    <div class="drawer-section">
+      <h3>🎙️ الموجز الصوتي الذكي</h3>
+      <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:10px;">تقرير صوتي فوري يلخص الوقت والصلاة القادمة وحالة الشبكة ومهامك.</p>
+      <button id="btn-briefing-drawer" class="btn-primary" style="width:100%;">تشغيل الموجز الصوتي الآن</button>
+    </div>
+
+    <div class="drawer-section">
+      <h3>📱 اختصارات وتطبيقات الآيباد</h3>
+      <div id="ipad-apps-grid" class="apps-grid"></div>
+    </div>
+
+    <div class="drawer-section">
+      <h3>📋 قارئ ومُلخّص الحافظة</h3>
+      <textarea id="clipboard-manual" class="input-dark" rows="2" style="width:100%;margin-bottom:8px;resize:none;" placeholder="التقط الحافظة تلقائياً أو الصق نصاً هنا..."></textarea>
+      <div style="display:flex;gap:8px;">
+        <button id="btn-clip-read" class="btn-glass" style="flex:1;">🔊 اقرأ النص</button>
+        <button id="btn-clip-sum" class="btn-primary" style="flex:1;">✨ لخّصه بالصوت</button>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <h3>⏱️ مؤقت التركيز والأصوات المحيطية</h3>
+      <div id="focus-display" style="font-size:1.8rem;font-weight:800;text-align:center;color:var(--accent-emerald);margin-bottom:8px;">25:00</div>
+      <div style="display:flex;gap:6px;margin-bottom:10px;">
+        <button id="btn-focus-25" class="btn-glass" style="flex:1;">25 د</button>
+        <button id="btn-focus-45" class="btn-glass" style="flex:1;">45 د</button>
+        <button id="btn-focus-stop" class="btn-glass" style="flex:1;">إيقاف</button>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button id="btn-amb-rain" class="btn-glass" style="flex:1;font-size:0.78rem;">🌧️ مطر</button>
+        <button id="btn-amb-deep" class="btn-glass" style="flex:1;font-size:0.78rem;">🎧 تركيز</button>
+        <button id="btn-amb-off" class="btn-glass" style="flex:1;font-size:0.78rem;">🔇 صامت</button>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <h3>🔖 خزنة النصوص والوسوم</h3>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:8px;">
+        <input id="snip-label" class="input-dark" type="text" placeholder="عنوان الاختصار (مثلاً: وسوم التصوير)" />
+        <input id="snip-content" class="input-dark" type="text" placeholder="النص أو الرابط الجاهز للنسخ..." />
+        <button id="btn-add-snip" class="btn-primary">حفظ في الخزنة</button>
+      </div>
+      <div id="snippets-list"></div>
+    </div>
+  </aside>
+
+  <!-- نافذة الإعدادات (Gemini API + Supabase) -->
+  <div id="settings-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h2 style="font-size:1.1rem;color:var(--accent-cyan);">⚙️ إعدادات الذكاء الاصطناعي والسحابة</h2>
+        <button id="btn-close-settings" class="btn-glass">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label>مفتاح Gemini API (يُحفظ في جهازك فقط)</label>
+        <input id="cfg-gemini-key" type="password" placeholder="AIzaSy..." />
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div class="form-group">
+          <label>موديل الذكاء الاصطناعي</label>
+          <select id="cfg-gemini-model">
+            <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (الأسرع)</option>
+            <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+            <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>الشخصية الصوتية (Gemini Voice)</label>
+          <select id="cfg-gemini-voice">
+            <option value="Charon">Charon (هادئ وعميق)</option>
+            <option value="Puck">Puck (حيوي وسريع)</option>
+            <option value="Kore">Kore (واضح ومتزن)</option>
+            <option value="Fenrir">Fenrir (قوي)</option>
+            <option value="Aoede">Aoede (ناعم)</option>
+          </select>
+        </div>
+      </div>
+
+      <hr style="border:none;border-top:1px solid var(--border-glass);margin:14px 0;" />
+      <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:10px;">
+        ☁️ <strong>ربط Supabase (اختياري):</strong> اترك الحقول فارغة للعمل المحلي، أو أدخل بيانات مشروعك لمزامنة المهام وخزنة النصوص بين الآيباد والآيماك.
+      </p>
+
+      <div class="form-group">
+        <label>رابط مشروع Supabase (Project URL)</label>
+        <input id="cfg-sb-url" type="url" placeholder="https://xxxx.supabase.co" />
+      </div>
+
+      <div class="form-group">
+        <label>مفتاح Supabase العام (Anon Public Key)</label>
+        <input id="cfg-sb-anon" type="password" placeholder="eyJhbGciOi..." />
+      </div>
+
+      <button id="btn-save-settings" class="btn-primary" style="width:100%;margin-top:6px;">حفظ وتطبيق الإعدادات ✅</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/supabase-sync.js"></script>
+  <script src="./js/gemini.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
