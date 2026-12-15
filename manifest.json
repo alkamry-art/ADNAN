@@ -1,0 +1,20 @@
+{
+  "name": "مركز القيادة الشخصي - أبو أحمد",
+  "short_name": "قيادة أبو أحمد",
+  "description": "لوحة القيادة الصوتية والتفاعلية للآيباد والآيماك مع Gemini AI",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#050811",
+  "theme_color": "#050811",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
